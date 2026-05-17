@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coimbatore Airport Interactive Map | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <style>
+        #airportMap { 
+            height: 600px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+        
+        .search-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            width: 350px;
+        }
+        
+        .directions-panel {
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            z-index: 1000;
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .location-marker {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .route-line {
+            animation: dash 2s linear infinite;
+        }
+        
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+        
+        .search-suggestions {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .suggestion-item {
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .suggestion-item:hover {
+            background: #f0f9ff;
+        }
+        
+        .location-card {
+            transition: all 0.3s ease;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="text-2xl font-bold flex items-center">
+                <i class="fas fa-plane-departure mr-2"></i>Easy Fly
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="dashboard.html" class="hover:text-blue-200">Home</a>
+                <a href="enhanced_flight_status.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="interactive_map.html" class="hover:text-blue-200 font-bold">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="offers.html" class="hover:text-blue-200">Offers</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="welcomeUser" class="text-blue-200">Welcome!</span>
+                <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-4">🗺️ Coimbatore Airport Interactive Map</h1>
+            <p class="text-xl text-gray-600">Search for any location and get turn-by-turn directions</p>
+        </div>
+        
+        <!-- Quick Search Buttons -->
+        <div class="flex flex-wrap gap-2 mb-6 justify-center">
+            <button onclick="searchAndNavigate('check in')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-check mr-2"></i>Check In
+            </button>
+            <button onclick="searchAndNavigate('security')" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-shield-alt mr-2"></i>Security
+            </button>
+            <button onclick="searchAndNavigate('gate')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-plane-departure mr-2"></i>Gates
+            </button>
+            <button onclick="searchAndNavigate('food court')" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-utensils mr-2"></i>Food Court
+            </button>
+            <button onclick="searchAndNavigate('restroom')" class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-restroom mr-2"></i>Restrooms
+            </button>
+            <button onclick="searchAndNavigate('baggage claim')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-suitcase mr-2"></i>Baggage
+            </button>
+            <button onclick="searchAndNavigate('shops')" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-shopping-bag mr-2"></i>Shops
+            </button>
+            <button onclick="searchAndNavigate('offers')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-tags mr-2"></i>Offers
+            </button>
+        </div>
+
+        <!-- Map Container -->
+        <div class="relative mb-8">
+            <div id="airportMap"></div>
+            
+            <!-- Search Box -->
+            <div class="search-container">
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <div class="flex mb-3">
+                        <input type="text" id="searchInput" placeholder="Search for check in, gates, food court, etc..." 
+                               class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="performSearch()" class="bg-blue-600 text-white px-6 py-3 rounded-r-lg hover:bg-blue-700 transition">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                    <div class="text-sm text-gray-500">
+                        <i class="fas fa-lightbulb mr-1"></i>
+                        Try: "check in", "gate A5", "food court", "offers", "security"
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Directions Panel -->
+            <div id="directionsPanel" class="directions-panel">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-blue-800">🧭 Directions</h3>
+                    <button onclick="closeDirections()" class="text-gray-500 hover:text-gray-700 text-xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="directionsContent">
+                    <!-- Directions will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Location Status -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+            <div class="flex items-center">
+                <i class="fas fa-map-marker-alt text-blue-600 mr-3 text-xl"></i>
+                <div>
+                    <p class="font-semibold text-blue-800">Your Current Location</p>
+                    <p class="text-blue-600" id="currentLocationText">Main Entrance - Coimbatore International Airport</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Destinations -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="location-card bg-white rounded-lg shadow-md p-6 cursor-pointer" onclick="searchAndNavigate('check in counters')">
+                <div class="text-blue-600 text-4xl mb-4">
+                    <i class="fas fa-check-square"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Check-In Counters</h3>
+                <p class="text-gray-600 mb-3">Terminal 1: Counters 1-20 (Domestic)<br>Terminal 2: International Check-in</p>
+                <div class="flex items-center text-blue-600">
+                    <span class="mr-2">Get Directions</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="location-card bg-white rounded-lg shadow-md p-6 cursor-pointer" onclick="searchAndNavigate('security checkpoint')">
+                <div class="text-red-600 text-4xl mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Security Checkpoints</h3>
+                <p class="text-gray-600 mb-3">Main security for both terminals<br>Have ID and boarding pass ready</p>
+                <div class="flex items-center text-red-600">
+                    <span class="mr-2">Get Directions</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="location-card bg-white rounded-lg shadow-md p-6 cursor-pointer" onclick="searchAndNavigate('departure gates')">
+                <div class="text-green-600 text-4xl mb-4">
+                    <i class="fas fa-plane-departure"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Departure Gates</h3>
+                <p class="text-gray-600 mb-3">T1: Gates 1-10 (Domestic)<br>T2: Gates A1-A5 (International)</p>
+                <div class="flex items-center text-green-600">
+                    <span class="mr-2">Get Directions</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="location-card bg-white rounded-lg shadow-md p-6 cursor-pointer" onclick="searchAndNavigate('food court')">
+                <div class="text-purple-600 text-4xl mb-4">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Food Courts</h3>
+                <p class="text-gray-600 mb-3">Multiple dining options<br>T1: First Floor | T2: Ground Floor</p>
+                <div class="flex items-center text-purple-600">
+                    <span class="mr-2">Get Directions</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="location-card bg-white rounded-lg shadow-md p-6 cursor-pointer" onclick="searchAndNavigate('baggage claim')">
+                <div class="text-indigo-600 text-4xl mb-4">
+                    <i class="fas fa-suitcase"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Baggage Claim</h3>
+                <p class="text-gray-600 mb-3">T1: Carousels 1-3 (Domestic)<br>T2: International Carousel</p>
+                <div class="flex items-center text-indigo-600">
+                    <span class="mr-2">Get Directions</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="location-card bg-white rounded-lg shadow-md p-6 cursor-pointer" onclick="searchAndNavigate('shops and offers')">
+                <div class="text-yellow-600 text-4xl mb-4">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Shops & Offers</h3>
+                <p class="text-gray-600 mb-3">Duty-free, souvenirs, and retail<br>Special airport discounts available</p>
+                <div class="flex items-center text-yellow-600">
+                    <span class="mr-2">View Offers & Directions</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Legend -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-bold mb-4 text-xl">🗺️ Map Legend</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-blue-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Check-In</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-red-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Security</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Gates</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-purple-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Food Courts</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-pink-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Restrooms</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-indigo-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Baggage</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-yellow-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Shops</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-gray-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Services</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-4 h-4 bg-orange-500 rounded-full mr-3"></div>
+                    <span class="text-sm">Special Offers</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Authentication and Map JavaScript -->
+    <script src="js/config.js"></script>
+    <script>
+        // Authentication check
+        const isLoggedIn = localStorage.getItem('easy_fly_logged_in');
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'login.html';
+        }
+        
+        // Display welcome message
+        const username = localStorage.getItem('easy_fly_user');
+        if (username) {
+            document.getElementById('welcomeUser').textContent = `Welcome, ${username}!`;
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('easy_fly_logged_in');
+                localStorage.removeItem('easy_fly_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Coimbatore Airport coordinates
+        const COIMBATORE_AIRPORT = {
+            lat: 11.0299,
+            lng: 77.0434
+        };
+
+        // Current user location (simulated at main entrance)
+        let userLocation = {
+            lat: 11.0290,
+            lng: 77.0425,
+            name: "Main Entrance"
+        };
+
+        // Comprehensive airport locations
+        const airportLocations = {
+            'check in': [
+                {name: 'Check-in Counters 1-10', lat: 11.0295, lng: 77.0430, type: 'checkin', description: 'Air India, IndiGo check-in counters', terminal: 1, floor: 0},
+                {name: 'Check-in Counters 11-20', lat: 11.0297, lng: 77.0432, type: 'checkin', description: 'SpiceJet, Vistara check-in counters', terminal: 1, floor: 0},
+                {name: 'International Check-in', lat: 11.0301, lng: 77.0438, type: 'checkin', description: 'International departure check-in', terminal: 2, floor: 0}
+            ],
+            'security': [
+                {name: 'Security Checkpoint 1', lat: 11.0296, lng: 77.0431, type: 'security', description: 'Main domestic security checkpoint', terminal: 1, floor: 0},
+                {name: 'Security Checkpoint 2', lat: 11.0302, lng: 77.0439, type: 'security', description: 'International security checkpoint', terminal: 2, floor: 0}
+            ],
+            'gate': [
+                {name: 'Gate 1-5', lat: 11.0293, lng: 77.0428, type: 'gate', description: 'Domestic departure gates 1-5', terminal: 1, floor: 1},
+                {name: 'Gate 6-10', lat: 11.0298, lng: 77.0433, type: 'gate', description: 'Domestic departure gates 6-10', terminal: 1, floor: 1},
+                {name: 'Gate A5', lat: 11.0294, lng: 77.0429, type: 'gate', description: 'Popular domestic gate A5', terminal: 1, floor: 1},
+                {name: 'International Gates A1-A5', lat: 11.0305, lng: 77.0442, type: 'gate', description: 'International departure gates', terminal: 2, floor: 1}
+            ],
+            'food court': [
+                {name: 'Main Food Court', lat: 11.0296, lng: 77.0432, type: 'food', description: 'Multiple dining options and cafes', terminal: 1, floor: 1},
+                {name: 'International Lounge Restaurant', lat: 11.0303, lng: 77.0440, type: 'food', description: 'Premium dining for international passengers', terminal: 2, floor: 1},
+                {name: 'Coffee Corner', lat: 11.0295, lng: 77.0430, type: 'food', description: 'Quick coffee and snacks', terminal: 1, floor: 0}
+            ],
+            'restroom': [
+                {name: 'Restroom Block A', lat: 11.0294, lng: 77.0431, type: 'restroom', description: 'Main restroom facility - Ground floor', terminal: 1, floor: 0},
+                {name: 'Restroom Block B', lat: 11.0298, lng: 77.0435, type: 'restroom', description: 'First floor restroom facility', terminal: 1, floor: 1},
+                {name: 'International Restrooms', lat: 11.0302, lng: 77.0441, type: 'restroom', description: 'International terminal restrooms', terminal: 2, floor: 1}
+            ],
+            'baggage claim': [
+                {name: 'Baggage Claim 1-3', lat: 11.0292, lng: 77.0427, type: 'baggage', description: 'Domestic baggage claim carousels', terminal: 1, floor: 0},
+                {name: 'International Baggage Claim', lat: 11.0304, lng: 77.0443, type: 'baggage', description: 'International arrival baggage claim', terminal: 2, floor: 0}
+            ],
+            'shops': [
+                {name: 'Duty Free Shop', lat: 11.0300, lng: 77.0436, type: 'shop', description: 'Duty-free shopping for international passengers', terminal: 2, floor: 1, offers: ['Buy 2 Get 1 on perfumes', 'Premium cosmetics discount']},
+                {name: 'Airport Mall', lat: 11.0294, lng: 77.0429, type: 'shop', description: 'Shopping area with various retail stores', terminal: 1, floor: 0, offers: ['40% off fashion accessories', 'Special weekend deals']},
+                {name: 'Souvenir Shop', lat: 11.0297, lng: 77.0434, type: 'shop', description: 'Local souvenirs and gifts', terminal: 1, floor: 1, offers: ['25% off local handicrafts', 'Free gift wrapping']}
+            ],
+            'offers': [
+                {name: 'Main Food Court', lat: 11.0296, lng: 77.0432, type: 'food', description: '50% OFF combo meals - Limited time offer!', terminal: 1, floor: 1, offers: ['Flash Deal: 50% off combo meals']},
+                {name: 'Coffee Corner', lat: 11.0295, lng: 77.0430, type: 'food', description: 'Premium coffee + pastry combo for ₹99', terminal: 1, floor: 0, offers: ['₹99 coffee + pastry combo']},
+                {name: 'International Lounge Restaurant', lat: 11.0303, lng: 77.0440, type: 'food', description: '30% discount on orders above ₹500', terminal: 2, floor: 1, offers: ['30% off on orders above ₹500']},
+                {name: 'Fresh Juice Bar', lat: 11.0296, lng: 77.0431, type: 'food', description: 'Large fresh juices for ₹149', terminal: 1, floor: 0, offers: ['Any large juice for ₹149']},
+                {name: 'Premium Lounge', lat: 11.0304, lng: 77.0441, type: 'lounge', description: 'Lounge access for ₹999 (Regular ₹1,499)', terminal: 2, floor: 2, offers: ['Premium lounge access ₹999']}
+            ]
+        };
+
+        let map;
+        let markers = [];
+        let routePolyline = null;
+        let userMarker = null;
+        
+        // Map state persistence
+        const MAP_STATE_KEY = 'easy_fly_map_state';
+        let currentMapState = {
+            center: [COIMBATORE_AIRPORT.lat, COIMBATORE_AIRPORT.lng],
+            zoom: 16,
+            activeDirections: null,
+            activeRoute: null,
+            lastSearch: null
+        };
+        
+        // Save map state to localStorage
+        function saveMapState() {
+            if (map) {
+                currentMapState.center = [map.getCenter().lat, map.getCenter().lng];
+                currentMapState.zoom = map.getZoom();
+                localStorage.setItem(MAP_STATE_KEY, JSON.stringify(currentMapState));
+            }
+        }
+        
+        // Load map state from localStorage
+        function loadMapState() {
+            try {
+                const savedState = localStorage.getItem(MAP_STATE_KEY);
+                if (savedState) {
+                    currentMapState = { ...currentMapState, ...JSON.parse(savedState) };
+                }
+            } catch (error) {
+                console.log('No previous map state found, using defaults');
+            }
+        }
+        
+        // Update map state with current directions
+        function updateMapStateWithDirections(locationName, lat, lng, directions) {
+            currentMapState.activeDirections = {
+                locationName,
+                lat,
+                lng,
+                directions,
+                timestamp: Date.now()
+            };
+            currentMapState.activeRoute = {
+                from: [userLocation.lat, userLocation.lng],
+                to: [lat, lng]
+            };
+            saveMapState();
+        }
+        
+        // Clear active directions from state
+        function clearMapState() {
+            currentMapState.activeDirections = null;
+            currentMapState.activeRoute = null;
+            saveMapState();
+        }
+
+        // Initialize map
+        function initMap() {
+            // Load previous state
+            loadMapState();
+            
+            // Initialize map with saved state
+            map = L.map('airportMap').setView(currentMapState.center, currentMapState.zoom);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Save state when map is moved or zoomed
+            map.on('moveend', saveMapState);
+            map.on('zoomend', saveMapState);
+
+            // Add airport boundary
+            const airportBounds = L.circle([COIMBATORE_AIRPORT.lat, COIMBATORE_AIRPORT.lng], {
+                color: '#3B82F6',
+                fillColor: '#EBF8FF',
+                fillOpacity: 0.2,
+                radius: 300
+            }).addTo(map);
+
+            // Add user location marker
+            userMarker = L.marker([userLocation.lat, userLocation.lng], {
+                icon: L.divIcon({
+                    html: '<div style="background-color: #ef4444; width: 20px; height: 20px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.3);"><i class="fas fa-user" style="color: white; font-size: 10px; margin: 3px;"></i></div>',
+                    iconSize: [20, 20],
+                    className: 'user-location-marker'
+                })
+            }).addTo(map);
+            
+            userMarker.bindPopup('📍 Your Current Location: ' + userLocation.name);
+
+            // Load all location markers
+            loadAllMarkers();
+            
+            // Set up search input
+            setupSearchInput();
+            
+            // Restore active directions if they exist and are recent (less than 1 hour old)
+            if (currentMapState.activeDirections && 
+                (Date.now() - currentMapState.activeDirections.timestamp < 3600000)) {
+                
+                const activeDir = currentMapState.activeDirections;
+                
+                // Restore directions panel
+                setTimeout(() => {
+                    getDirectionsTo(activeDir.locationName, activeDir.lat, activeDir.lng, true);
+                    console.log(`Restored directions to: ${activeDir.locationName}`);
+                }, 500);
+            }
+        }
+
+        function loadAllMarkers() {
+            // Clear existing markers
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+
+            // Add markers for all locations
+            Object.keys(airportLocations).forEach(category => {
+                airportLocations[category].forEach(location => {
+                    const color = getMarkerColor(location.type);
+                    
+                    const marker = L.marker([location.lat, location.lng], {
+                        icon: L.divIcon({
+                            html: `<div style="background-color: ${color}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 8px rgba(0,0,0,0.3);"></div>`,
+                            iconSize: [16, 16],
+                            className: 'location-marker'
+                        })
+                    }).addTo(map);
+
+                    // Create popup content with offers if available
+                    let popupContent = `
+                        <div class="p-3">
+                            <h3 class="font-bold text-lg mb-2">${location.name}</h3>
+                            <p class="text-gray-600 mb-2">${location.description}</p>
+                            <p class="text-sm mb-3"><strong>Terminal ${location.terminal}, Floor ${location.floor}</strong></p>`;
+                    
+                    if (location.offers && location.offers.length > 0) {
+                        popupContent += `
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-2 mb-3">
+                                <div class="text-sm font-semibold text-yellow-800 mb-1">🏷️ Current Offers:</div>`;
+                        location.offers.forEach(offer => {
+                            popupContent += `<div class="text-xs text-yellow-700">• ${offer}</div>`;
+                        });
+                        popupContent += `</div>`;
+                    }
+                    
+                    popupContent += `
+                            <button onclick="getDirectionsTo('${location.name}', ${location.lat}, ${location.lng})" 
+                                    class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full mb-2">
+                                🧭 Get Directions Here
+                            </button>`;
+                    
+                    if (location.offers && location.offers.length > 0) {
+                        popupContent += `
+                            <button onclick="viewOffers('${location.name}')" 
+                                    class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 w-full text-sm">
+                                🏷️ View All Offers
+                            </button>`;
+                    }
+                    
+                    popupContent += `</div>`;
+                    
+                    marker.bindPopup(popupContent);
+
+                    markers.push(marker);
+                });
+            });
+        }
+
+        function getMarkerColor(type) {
+            const colors = {
+                'checkin': '#3B82F6',
+                'security': '#EF4444',
+                'gate': '#10B981',
+                'food': '#8B5CF6',
+                'restroom': '#EC4899',
+                'baggage': '#6366F1',
+                'shop': '#F59E0B',
+                'lounge': '#6366F1',
+                'service': '#6B7280'
+            };
+            return colors[type] || '#F97316'; // Orange for offers/special locations
+        }
+
+        function setupSearchInput() {
+            const searchInput = document.getElementById('searchInput');
+            const suggestionsContainer = document.getElementById('searchSuggestions');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                if (query.length > 2) {
+                    showSearchSuggestions(query);
+                } else {
+                    suggestionsContainer.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        function showSearchSuggestions(query) {
+            const suggestionsContainer = document.getElementById('searchSuggestions');
+            const suggestions = [];
+            
+            // Find matching locations
+            Object.keys(airportLocations).forEach(category => {
+                if (category.includes(query)) {
+                    suggestions.push({
+                        name: category.charAt(0).toUpperCase() + category.slice(1),
+                        type: 'category',
+                        key: category
+                    });
+                }
+                
+                airportLocations[category].forEach(location => {
+                    if (location.name.toLowerCase().includes(query) || 
+                        location.description.toLowerCase().includes(query)) {
+                        suggestions.push({
+                            name: location.name,
+                            type: 'location',
+                            location: location
+                        });
+                    }
+                });
+            });
+
+            if (suggestions.length > 0) {
+                suggestionsContainer.innerHTML = suggestions.slice(0, 5).map(suggestion => 
+                    `<div class="suggestion-item" onclick="selectSuggestion('${suggestion.type}', '${suggestion.key || suggestion.name}')">
+                        <div class="font-semibold">${suggestion.name}</div>
+                        <div class="text-sm text-gray-500">${suggestion.type === 'category' ? 'Category' : 'Specific Location'}</div>
+                    </div>`
+                ).join('');
+                suggestionsContainer.classList.remove('hidden');
+            } else {
+                suggestionsContainer.classList.add('hidden');
+            }
+        }
+
+        function selectSuggestion(type, key) {
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            if (type === 'category') {
+                document.getElementById('searchInput').value = key;
+                searchAndNavigate(key);
+            } else {
+                // Find specific location and navigate to it
+                Object.keys(airportLocations).forEach(category => {
+                    const location = airportLocations[category].find(loc => loc.name === key);
+                    if (location) {
+                        document.getElementById('searchInput').value = location.name;
+                        getDirectionsTo(location.name, location.lat, location.lng);
+                    }
+                });
+            }
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            searchAndNavigate(query);
+        }
+
+        function searchAndNavigate(searchTerm) {
+            const query = searchTerm.toLowerCase().trim();
+            
+            // Clear previous route
+            if (routePolyline) {
+                map.removeLayer(routePolyline);
+            }
+            
+            // Enhanced search logic for better matching
+            let foundLocations = [];
+            
+            // First, check for exact category matches
+            Object.keys(airportLocations).forEach(category => {
+                if (category.includes(query) || query.includes(category)) {
+                    foundLocations = [...foundLocations, ...airportLocations[category]];
+                }
+            });
+            
+            // If no category match, try specific keywords
+            if (foundLocations.length === 0) {
+                const searchKeywords = {
+                    'check': ['check in'],
+                    'checkin': ['check in'], 
+                    'check-in': ['check in'],
+                    'counter': ['check in'],
+                    'registration': ['check in'],
+                    'security': ['security'],
+                    'checkpoint': ['security'],
+                    'screening': ['security'],
+                    'gate': ['gate'],
+                    'departure': ['gate'],
+                    'boarding': ['gate'],
+                    'food': ['food court'],
+                    'dining': ['food court'],
+                    'restaurant': ['food court'],
+                    'eat': ['food court'],
+                    'coffee': ['food court'],
+                    'restroom': ['restroom'],
+                    'toilet': ['restroom'],
+                    'bathroom': ['restroom'],
+                    'washroom': ['restroom'],
+                    'baggage': ['baggage claim'],
+                    'luggage': ['baggage claim'],
+                    'claim': ['baggage claim'],
+                    'carousel': ['baggage claim'],
+                    'shop': ['shops'],
+                    'shopping': ['shops'],
+                    'store': ['shops'],
+                    'retail': ['shops']
+                };
+                
+                // Check if query matches any keyword
+                for (const [keyword, categories] of Object.entries(searchKeywords)) {
+                    if (query.includes(keyword) || keyword.includes(query)) {
+                        categories.forEach(cat => {
+                            if (airportLocations[cat]) {
+                                foundLocations = [...foundLocations, ...airportLocations[cat]];
+                            }
+                        });
+                        break;
+                    }
+                }
+            }
+            
+            // If still no match, try partial text matching
+            if (foundLocations.length === 0) {
+                Object.keys(airportLocations).forEach(category => {
+                    airportLocations[category].forEach(location => {
+                        if (location.name.toLowerCase().includes(query) || 
+                            location.description.toLowerCase().includes(query)) {
+                            foundLocations.push(location);
+                        }
+                    });
+                });
+            }
+
+            if (foundLocations.length > 0) {
+                // Show the best matching location (usually the first one)
+                const targetLocation = foundLocations[0];
+                
+                console.log(`Found location: ${targetLocation.name}`);
+                
+                // Zoom to location with smooth animation
+                map.setView([targetLocation.lat, targetLocation.lng], 18, {
+                    animate: true,
+                    duration: 1.5
+                });
+                
+                // Show directions immediately
+                getDirectionsTo(targetLocation.name, targetLocation.lat, targetLocation.lng);
+                
+                // Save search state
+                currentMapState.lastSearch = query;
+                saveMapState();
+                
+                // Show success message
+                showMessage(`✅ Found ${targetLocation.name}! Showing directions...`, 'success');
+            } else {
+                console.error(`No location found for: ${query}`);
+                showMessage(`❌ "${query}" not found. Try "check in", "security", "gates", "food court", etc.`, 'error');
+            }
+        }
+
+        function getDirectionsTo(locationName, lat, lng, isRestoring = false) {
+            const directionsPanel = document.getElementById('directionsPanel');
+            const directionsContent = document.getElementById('directionsContent');
+            
+            // Calculate distance (simple estimation)
+            const distance = Math.round(getDistance(userLocation.lat, userLocation.lng, lat, lng));
+            const walkTime = Math.max(2, Math.ceil(distance / 80)); // Rough walking time calculation
+            
+            // Generate turn-by-turn directions
+            const directions = generateDetailedDirections(locationName, lat, lng);
+            
+            // Save state (only if this is not a restoration)
+            if (!isRestoring) {
+                updateMapStateWithDirections(locationName, lat, lng, directions);
+            }
+            
+            // Create content exactly like in the screenshot
+            directionsContent.innerHTML = `
+                <div class="mb-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-bold text-blue-800 text-lg mb-3">🏭 ${locationName}</h4>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-sm text-blue-600 font-medium">📍 Distance:</div>
+                                <div class="text-lg font-bold text-blue-800">${distance}m</div>
+                            </div>
+                            <div>
+                                <div class="text-sm text-blue-600 font-medium">🕛 Walk Time:</div>
+                                <div class="text-lg font-bold text-blue-800">~${walkTime} minutes</div>
+                            </div>
+                            <div>
+                                <div class="text-sm text-blue-600 font-medium">📍 From:</div>
+                                <div class="text-sm font-bold text-blue-800">${userLocation.name}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="font-bold mb-3 text-gray-800 flex items-center">
+                        <i class="fas fa-route mr-2 text-blue-600"></i>
+                        Step-by-Step Directions:
+                    </h5>
+                    <div class="space-y-2">
+                        ${directions.map((step, index) => `
+                            <div class="flex items-center space-x-3 p-3 bg-white border border-gray-200 rounded-lg hover:bg-blue-50 transition-colors">
+                                <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                                    ${index + 1}
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium text-gray-800">${step.instruction}</p>
+                                    ${step.detail ? `<p class="text-sm text-gray-600 mt-1">${step.detail}</p>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mt-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center text-green-800">
+                            <i class="fas fa-check-circle mr-2 text-xl"></i>
+                            <div>
+                                <div class="font-semibold">Destination: ${locationName}</div>
+                                <div class="text-sm text-green-600">Follow the blue route line on the map</div>
+                            </div>
+                        </div>
+                        <button onclick="closeDirections()" class="text-green-600 hover:text-green-800">
+                            <i class="fas fa-times text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            directionsPanel.style.display = 'block';
+            
+            // Draw route on map
+            drawRoute(userLocation.lat, userLocation.lng, lat, lng);
+            
+            // Update current location text
+            document.getElementById('currentLocationText').textContent = `Navigating to ${locationName}`;
+        }
+
+        function generateDetailedDirections(locationName, lat, lng) {
+            // Generate contextual directions based on the destination
+            const directions = [];
+            
+            // Start from current location
+            directions.push({
+                instruction: "Start from Main Entrance",
+                detail: "Begin at the main entrance of Coimbatore International Airport"
+            });
+            
+            // Add contextual directions based on location type
+            if (locationName.toLowerCase().includes('check')) {
+                directions.push({
+                    instruction: "Head towards Terminal 1 or Terminal 2",
+                    detail: "Check your flight details - Domestic flights use Terminal 1, International flights use Terminal 2"
+                });
+                directions.push({
+                    instruction: "Look for Check-in Counter signs",
+                    detail: "Follow the overhead signs showing check-in counter numbers"
+                });
+                directions.push({
+                    instruction: "Find your airline counter",
+                    detail: "Counters 1-10: Air India, IndiGo | Counters 11-20: SpiceJet, Vistara"
+                });
+            } else if (locationName.toLowerCase().includes('security')) {
+                directions.push({
+                    instruction: "Complete check-in first",
+                    detail: "Make sure you have your boarding pass and valid ID"
+                });
+                directions.push({
+                    instruction: "Follow Security Check signs",
+                    detail: "Look for the security checkpoint arrows on the floor and ceiling"
+                });
+                directions.push({
+                    instruction: "Remove items for screening",
+                    detail: "Take out laptops, liquids, and metal objects before reaching security"
+                });
+            } else if (locationName.toLowerCase().includes('gate')) {
+                directions.push({
+                    instruction: "Pass through security first",
+                    detail: "You must complete security screening to reach the gates area"
+                });
+                directions.push({
+                    instruction: "Take escalator to departure level",
+                    detail: "Most gates are on the first floor - follow escalator signs"
+                });
+                directions.push({
+                    instruction: "Follow gate number signs",
+                    detail: `Look for ${locationName} signs on the walls and ceiling`
+                });
+            } else if (locationName.toLowerCase().includes('food')) {
+                directions.push({
+                    instruction: "Head to the dining area",
+                    detail: "Food courts are typically on the first floor after security"
+                });
+                directions.push({
+                    instruction: "Look for restaurant signs",
+                    detail: "Follow signs for dining, food court, or restaurant symbols"
+                });
+            } else if (locationName.toLowerCase().includes('baggage')) {
+                directions.push({
+                    instruction: "Go to Arrivals area",
+                    detail: "Baggage claim is in the arrivals section, ground floor"
+                });
+                directions.push({
+                    instruction: "Find your flight number",
+                    detail: "Look for your flight number on the baggage carousel displays"
+                });
+            } else if (locationName.toLowerCase().includes('restroom')) {
+                directions.push({
+                    instruction: "Look for restroom symbols",
+                    detail: "Blue and white restroom signs are posted throughout the airport"
+                });
+                directions.push({
+                    instruction: "Follow the corridor",
+                    detail: "Most restrooms are located near waiting areas and food courts"
+                });
+            } else if (locationName.toLowerCase().includes('shop')) {
+                directions.push({
+                    instruction: "Head to retail area",
+                    detail: "Shopping areas are located both before and after security"
+                });
+                directions.push({
+                    instruction: "Look for store signs",
+                    detail: "Duty-free shops are in the international terminal after security"
+                });
+            }
+            
+            // Add final arrival instruction
+            directions.push({
+                instruction: `Arrive at ${locationName}`,
+                detail: "You have reached your destination! Look for staff if you need assistance."
+            });
+            
+            return directions;
+        }
+
+        function drawRoute(fromLat, fromLng, toLat, toLng) {
+            // Clear existing route
+            if (routePolyline) {
+                map.removeLayer(routePolyline);
+            }
+            
+            // Create a simple route line
+            const routeCoords = [
+                [fromLat, fromLng],
+                [(fromLat + toLat) / 2, (fromLng + toLng) / 2], // Midpoint for curved route
+                [toLat, toLng]
+            ];
+            
+            routePolyline = L.polyline(routeCoords, {
+                color: '#2563EB',
+                weight: 5,
+                opacity: 0.9,
+                dashArray: '8, 8'
+            }).addTo(map);
+            
+            // Add destination marker with animation
+            const destinationMarker = L.marker([toLat, toLng], {
+                icon: L.divIcon({
+                    html: '<div style="background-color: #ef4444; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);"><i class="fas fa-flag" style="color: white; font-size: 12px; margin: 4px;"></i></div>',
+                    iconSize: [24, 24],
+                    className: 'destination-marker pulse'
+                })
+            }).addTo(map);
+            
+            markers.push(destinationMarker);
+        }
+
+        function getDistance(lat1, lng1, lat2, lng2) {
+            const R = 6371; // Earth's radius in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLng = (lng2 - lng1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLng/2) * Math.sin(dLng/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c * 1000; // Distance in meters
+        }
+
+        function closeDirections() {
+            document.getElementById('directionsPanel').style.display = 'none';
+            
+            // Clear route
+            if (routePolyline) {
+                map.removeLayer(routePolyline);
+                routePolyline = null;
+            }
+            
+            // Reset current location text
+            document.getElementById('currentLocationText').textContent = 'Main Entrance - Coimbatore International Airport';
+            
+            // Clear saved state
+            clearMapState();
+        }
+
+        function showMessage(message, type = 'info') {
+            // Remove existing messages
+            const existingMessages = document.querySelectorAll('.map-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `map-message fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm`;
+            
+            // Set colors based on type
+            switch (type) {
+                case 'success':
+                    messageDiv.className += ' bg-green-500 text-white';
+                    break;
+                case 'error':
+                    messageDiv.className += ' bg-red-500 text-white';
+                    break;
+                default:
+                    messageDiv.className += ' bg-blue-500 text-white';
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-lg">×</button>
+                </div>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto-remove after 4 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 4000);
+        }
+
+        // View offers for a location
+        function viewOffers(locationName) {
+            showMessage(`🏷️ Opening offers page for ${locationName}...`, 'info');
+            setTimeout(() => {
+                window.open('offers.html', '_blank');
+            }, 1000);
+        }
+
+        // Initialize map when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(initMap, 100);
+            
+            // Check if user came from offers page with destination
+            const mapDestination = localStorage.getItem('map_destination');
+            if (mapDestination) {
+                const dest = JSON.parse(mapDestination);
+                setTimeout(() => {
+                    document.getElementById('searchInput').value = dest.name;
+                    getDirectionsTo(dest.name, dest.lat, dest.lng);
+                    showMessage(`🎯 Navigating to ${dest.name} from offers page!`, 'success');
+                }, 1500);
+                localStorage.removeItem('map_destination');
+            }
+        });
+    </script>
+    
+    <!-- Include Offers Widget -->
+    <script src="offers_widget.js"></script>
+</body>
+</html>

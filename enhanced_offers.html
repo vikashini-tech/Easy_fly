@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Offers & Deals | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .offer-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.9) 100%);
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .offer-badge {
+            background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .countdown-timer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .flash-deal {
+            animation: flashBorder 2s infinite;
+        }
+        
+        @keyframes flashBorder {
+            0%, 100% { border-color: #FFD700; }
+            50% { border-color: #FF6B6B; }
+        }
+        
+        .location-pin {
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="text-2xl font-bold flex items-center">
+                <i class="fas fa-plane-departure mr-2"></i>Easy Fly
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="dashboard.html" class="hover:text-blue-200">Home</a>
+                <a href="enhanced_flight_status.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="interactive_map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="offers.html" class="hover:text-blue-200 font-bold">Offers</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="welcomeUser" class="text-blue-200">Welcome!</span>
+                <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-purple-600 to-blue-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-6">🎉 Exclusive Airport Offers</h1>
+            <p class="text-xl mb-8">Discover amazing deals and discounts throughout Coimbatore International Airport</p>
+            <div class="flex justify-center space-x-4 mb-8">
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                    <div class="text-3xl font-bold" id="activeOffers">12</div>
+                    <div class="text-sm">Active Offers</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                    <div class="text-3xl font-bold" id="totalSavings">₹2,450</div>
+                    <div class="text-sm">Total Savings</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                    <div class="text-3xl font-bold" id="flashDeals">3</div>
+                    <div class="text-sm">Flash Deals</div>
+                </div>
+            </div>
+            <button onclick="findNearbyOffers()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-8 py-4 rounded-lg text-lg">
+                <i class="fas fa-map-marker-alt mr-2"></i>Find Offers Near Me
+            </button>
+        </div>
+    </div>
+
+    <!-- Flash Deals Section -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold mb-4 text-center">⚡ Flash Deals - Limited Time!</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Flash Deal 1 -->
+                <div class="offer-card flash-deal border-4 border-yellow-400 rounded-xl p-6 text-center">
+                    <div class="offer-badge text-white px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                        LIMITED TIME
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">🍕 Food Court Special</h3>
+                    <div class="text-3xl font-bold text-red-600 mb-2">50% OFF</div>
+                    <p class="text-gray-600 mb-4">Any combo meal at Main Food Court</p>
+                    <div class="countdown-timer rounded-lg p-3 mb-4">
+                        <div class="text-sm font-semibold">Ends in:</div>
+                        <div class="text-lg font-bold" id="flashTimer1">2h 45m 30s</div>
+                    </div>
+                    <button onclick="navigateToOffer('Main Food Court', 11.0296, 77.0432)" 
+                            class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500">
+                        <i class="fas fa-map-marker-alt text-red-500 location-pin mr-1"></i>
+                        Terminal 1, First Floor
+                    </p>
+                </div>
+
+                <!-- Flash Deal 2 -->
+                <div class="offer-card flash-deal border-4 border-yellow-400 rounded-xl p-6 text-center">
+                    <div class="offer-badge text-white px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                        FLASH SALE
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">🛍️ Duty Free Shopping</h3>
+                    <div class="text-3xl font-bold text-green-600 mb-2">Buy 2 Get 1</div>
+                    <p class="text-gray-600 mb-4">Premium perfumes & cosmetics</p>
+                    <div class="countdown-timer rounded-lg p-3 mb-4">
+                        <div class="text-sm font-semibold">Ends in:</div>
+                        <div class="text-lg font-bold" id="flashTimer2">1h 15m 45s</div>
+                    </div>
+                    <button onclick="navigateToOffer('Duty Free Shop', 11.0300, 77.0436)" 
+                            class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500">
+                        <i class="fas fa-map-marker-alt text-green-500 location-pin mr-1"></i>
+                        Terminal 2, International Area
+                    </p>
+                </div>
+
+                <!-- Flash Deal 3 -->
+                <div class="offer-card flash-deal border-4 border-yellow-400 rounded-xl p-6 text-center">
+                    <div class="offer-badge text-white px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">
+                        HOURLY DEAL
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">☕ Coffee Corner</h3>
+                    <div class="text-3xl font-bold text-purple-600 mb-2">₹99 Only</div>
+                    <p class="text-gray-600 mb-4">Premium coffee + pastry combo</p>
+                    <div class="countdown-timer rounded-lg p-3 mb-4">
+                        <div class="text-sm font-semibold">Next hour only:</div>
+                        <div class="text-lg font-bold" id="flashTimer3">58m 12s</div>
+                    </div>
+                    <button onclick="navigateToOffer('Coffee Corner', 11.0295, 77.0430)" 
+                            class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500">
+                        <i class="fas fa-map-marker-alt text-purple-500 location-pin mr-1"></i>
+                        Terminal 1, Ground Floor
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Filter -->
+        <div class="mb-8 text-center">
+            <h3 class="text-2xl font-bold mb-6">Browse Offers by Category</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="filterOffers('all')" id="filter-all" 
+                        class="filter-btn bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold">
+                    All Offers
+                </button>
+                <button onclick="filterOffers('food')" id="filter-food" 
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white">
+                    🍽️ Food & Dining
+                </button>
+                <button onclick="filterOffers('shopping')" id="filter-shopping" 
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white">
+                    🛍️ Shopping
+                </button>
+                <button onclick="filterOffers('services')" id="filter-services" 
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white">
+                    🛎️ Services
+                </button>
+                <button onclick="filterOffers('lounge')" id="filter-lounge" 
+                        class="filter-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white">
+                    🏖️ Lounges
+                </button>
+            </div>
+        </div>
+
+        <!-- All Offers Grid -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">🎯 All Available Offers</h2>
+            <div id="offersGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Food Offers -->
+                <div class="offer-card category-food rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-bold">
+                            FOOD
+                        </div>
+                        <div class="text-2xl font-bold text-orange-600">30% OFF</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">🍜 International Cuisine</h3>
+                    <p class="text-gray-600 mb-4">Enjoy authentic international dishes with 30% discount on orders above ₹500</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <i class="fas fa-clock mr-2"></i>Valid until: Dec 31, 2024
+                    </div>
+                    <button onclick="navigateToOffer('International Lounge Restaurant', 11.0303, 77.0440)" 
+                            class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500 text-center">
+                        <i class="fas fa-map-marker-alt text-orange-500 mr-1"></i>
+                        Terminal 2, First Floor
+                    </p>
+                </div>
+
+                <!-- Shopping Offers -->
+                <div class="offer-card category-shopping rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm font-bold">
+                            SHOPPING
+                        </div>
+                        <div class="text-2xl font-bold text-pink-600">25% OFF</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">🎁 Souvenir Collection</h3>
+                    <p class="text-gray-600 mb-4">Take home memories with 25% off on all local souvenirs and handicrafts</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <i class="fas fa-clock mr-2"></i>Valid until: Jan 15, 2025
+                    </div>
+                    <button onclick="navigateToOffer('Souvenir Shop', 11.0297, 77.0434)" 
+                            class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500 text-center">
+                        <i class="fas fa-map-marker-alt text-pink-500 mr-1"></i>
+                        Terminal 1, First Floor
+                    </p>
+                </div>
+
+                <!-- Services Offers -->
+                <div class="offer-card category-services rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-bold">
+                            SERVICES
+                        </div>
+                        <div class="text-2xl font-bold text-blue-600">FREE</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">📱 Free WiFi Upgrade</h3>
+                    <p class="text-gray-600 mb-4">Get premium high-speed WiFi access for 4 hours absolutely free</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <i class="fas fa-clock mr-2"></i>Available 24/7
+                    </div>
+                    <button onclick="claimOffer('Free WiFi Upgrade')" 
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-wifi mr-2"></i>Claim Now
+                    </button>
+                    <p class="text-sm text-gray-500 text-center">
+                        <i class="fas fa-map-marker-alt text-blue-500 mr-1"></i>
+                        Available throughout airport
+                    </p>
+                </div>
+
+                <!-- More offers will be dynamically loaded -->
+                <div class="offer-card category-lounge rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-bold">
+                            LOUNGE
+                        </div>
+                        <div class="text-2xl font-bold text-indigo-600">₹999</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">🏖️ Premium Lounge Access</h3>
+                    <p class="text-gray-600 mb-4">Relax in comfort with complimentary food, drinks, and WiFi. Regular price ₹1,499</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <i class="fas fa-clock mr-2"></i>4-hour access included
+                    </div>
+                    <button onclick="bookLounge()" 
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-couch mr-2"></i>Book Now
+                    </button>
+                    <p class="text-sm text-gray-500 text-center">
+                        <i class="fas fa-map-marker-alt text-indigo-500 mr-1"></i>
+                        Terminal 2, Second Floor
+                    </p>
+                </div>
+
+                <div class="offer-card category-food rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold">
+                            FOOD
+                        </div>
+                        <div class="text-2xl font-bold text-green-600">₹149</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">🥤 Fresh Juice Bar</h3>
+                    <p class="text-gray-600 mb-4">Healthy fresh-pressed juices and smoothies. Any large size for just ₹149</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <i class="fas fa-clock mr-2"></i>Daily 6 AM - 10 PM
+                    </div>
+                    <button onclick="navigateToOffer('Fresh Juice Bar', 11.0296, 77.0431)" 
+                            class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500 text-center">
+                        <i class="fas fa-map-marker-alt text-green-500 mr-1"></i>
+                        Terminal 1, Ground Floor
+                    </p>
+                </div>
+
+                <div class="offer-card category-shopping rounded-xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-bold">
+                            SHOPPING
+                        </div>
+                        <div class="text-2xl font-bold text-purple-600">40% OFF</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">👜 Fashion Accessories</h3>
+                    <p class="text-gray-600 mb-4">Trendy bags, watches, and accessories from top brands at unbeatable prices</p>
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <i class="fas fa-clock mr-2"></i>Limited stock available
+                    </div>
+                    <button onclick="navigateToOffer('Airport Mall', 11.0294, 77.0429)" 
+                            class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-bold w-full mb-2">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </button>
+                    <p class="text-sm text-gray-500 text-center">
+                        <i class="fas fa-map-marker-alt text-purple-500 mr-1"></i>
+                        Terminal 1, Ground Floor
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Promotion Banner -->
+        <div class="bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 rounded-xl p-8 text-center text-white mb-8">
+            <h2 class="text-3xl font-bold mb-4">🎊 New Year Special Bonanza!</h2>
+            <p class="text-xl mb-6">Spend ₹2,000 or more across any airport shops and get a ₹500 voucher for your next visit!</p>
+            <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto mb-6">
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                    <div class="text-2xl font-bold">₹2,000</div>
+                    <div class="text-sm">Minimum Spend</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                    <div class="text-2xl font-bold">₹500</div>
+                    <div class="text-sm">Voucher Value</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                    <div class="text-2xl font-bold">6 Months</div>
+                    <div class="text-sm">Validity</div>
+                </div>
+            </div>
+            <button onclick="enrollInPromo()" class="bg-white text-red-600 font-bold px-8 py-4 rounded-lg text-lg hover:bg-gray-100">
+                <i class="fas fa-gift mr-2"></i>Join Promotion
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Authentication check
+        const isLoggedIn = localStorage.getItem('easy_fly_logged_in');
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'login.html';
+        }
+        
+        // Display welcome message
+        const username = localStorage.getItem('easy_fly_user');
+        if (username) {
+            document.getElementById('welcomeUser').textContent = `Welcome, ${username}!`;
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('easy_fly_logged_in');
+                localStorage.removeItem('easy_fly_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Flash deal countdown timers
+        function startCountdown(timerId, hours, minutes, seconds) {
+            let totalSeconds = hours * 3600 + minutes * 60 + seconds;
+            
+            const timer = setInterval(() => {
+                const h = Math.floor(totalSeconds / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+                
+                document.getElementById(timerId).textContent = 
+                    `${h}h ${m}m ${s}s`;
+                
+                totalSeconds--;
+                
+                if (totalSeconds < 0) {
+                    clearInterval(timer);
+                    document.getElementById(timerId).textContent = 'EXPIRED';
+                }
+            }, 1000);
+        }
+
+        // Initialize countdown timers
+        startCountdown('flashTimer1', 2, 45, 30);
+        startCountdown('flashTimer2', 1, 15, 45);
+        startCountdown('flashTimer3', 0, 58, 12);
+
+        // Navigate to offer location
+        function navigateToOffer(locationName, lat, lng) {
+            // Store the destination in localStorage
+            localStorage.setItem('map_destination', JSON.stringify({
+                name: locationName,
+                lat: lat,
+                lng: lng
+            }));
+            
+            // Show confirmation
+            if (confirm(`Navigate to ${locationName}? This will open the airport map with directions.`)) {
+                window.open('interactive_map.html', '_blank');
+            }
+        }
+
+        // Find nearby offers
+        function findNearbyOffers() {
+            showMessage('🗺️ Opening airport map to show nearby offers...', 'info');
+            setTimeout(() => {
+                window.open('interactive_map.html', '_blank');
+            }, 1000);
+        }
+
+        // Filter offers by category
+        function filterOffers(category) {
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            document.getElementById(`filter-${category}`).classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById(`filter-${category}`).classList.add('bg-blue-600', 'text-white');
+
+            // Show/hide offers based on category
+            const allOffers = document.querySelectorAll('.offer-card:not(.flash-deal)');
+            
+            allOffers.forEach(offer => {
+                if (category === 'all' || offer.classList.contains(`category-${category}`)) {
+                    offer.style.display = 'block';
+                    offer.style.animation = 'fadeIn 0.5s ease-in';
+                } else {
+                    offer.style.display = 'none';
+                }
+            });
+            
+            // Update active offers count
+            const visibleOffers = document.querySelectorAll('.offer-card:not(.flash-deal):not([style*="display: none"])').length;
+            document.getElementById('activeOffers').textContent = visibleOffers + 3; // +3 for flash deals
+        }
+
+        // Claim free offer
+        function claimOffer(offerName) {
+            showMessage(`✅ ${offerName} claimed successfully! Check your email for details.`, 'success');
+            
+            // Simulate API call to backend
+            setTimeout(() => {
+                showMessage(`📧 Confirmation sent to your email for ${offerName}`, 'info');
+            }, 2000);
+        }
+
+        // Book lounge access
+        function bookLounge() {
+            if (confirm('Book Premium Lounge Access for ₹999? You can pay at the lounge entrance.')) {
+                showMessage('🏖️ Lounge booked successfully! Head to Terminal 2, Second Floor.', 'success');
+                
+                // Navigate to lounge location
+                setTimeout(() => {
+                    if (confirm('Get directions to the Premium Lounge?')) {
+                        navigateToOffer('Premium Lounge', 11.0304, 77.0441);
+                    }
+                }, 2000);
+            }
+        }
+
+        // Enroll in promotion
+        function enrollInPromo() {
+            const userEmail = prompt('Enter your email to join the New Year Bonanza promotion:');
+            if (userEmail && userEmail.includes('@')) {
+                showMessage('🎊 Successfully enrolled in New Year Bonanza! Start shopping to earn your ₹500 voucher.', 'success');
+                
+                // Simulate saving to backend
+                localStorage.setItem('enrolled_new_year_promo', 'true');
+            } else if (userEmail) {
+                showMessage('❌ Please enter a valid email address.', 'error');
+            }
+        }
+
+        // Show message function
+        function showMessage(message, type = 'info') {
+            // Remove existing messages
+            const existingMessages = document.querySelectorAll('.offer-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `offer-message fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm`;
+            
+            // Set colors based on type
+            switch (type) {
+                case 'success':
+                    messageDiv.className += ' bg-green-500 text-white';
+                    break;
+                case 'error':
+                    messageDiv.className += ' bg-red-500 text-white';
+                    break;
+                default:
+                    messageDiv.className += ' bg-blue-500 text-white';
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-lg">×</button>
+                </div>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Update statistics periodically
+        function updateStats() {
+            // Simulate changing statistics
+            const stats = {
+                activeOffers: Math.floor(Math.random() * 5) + 10,
+                totalSavings: Math.floor(Math.random() * 1000) + 2000,
+                flashDeals: 3
+            };
+            
+            document.getElementById('activeOffers').textContent = stats.activeOffers;
+            document.getElementById('totalSavings').textContent = '₹' + stats.totalSavings;
+            document.getElementById('flashDeals').textContent = stats.flashDeals;
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update stats every 30 seconds
+            setInterval(updateStats, 30000);
+            
+            // Check if user came from map with a destination
+            const mapDestination = localStorage.getItem('map_destination');
+            if (mapDestination) {
+                const dest = JSON.parse(mapDestination);
+                showMessage(`🎯 Found offers near ${dest.name}! Check the deals below.`, 'info');
+                localStorage.removeItem('map_destination');
+            }
+        });
+    </script>
+    
+    <!-- Include Offers Widget (will not show on offers page itself) -->
+    <script src="offers_widget.js"></script>
+</body>
+</html>

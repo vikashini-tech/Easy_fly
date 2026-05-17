@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step-by-Step Guide | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .process-step {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #3B82F6;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-btn.active {
+            background: #3B82F6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="text-2xl font-bold flex items-center">
+                <i class="fas fa-plane-departure mr-2"></i>Easy Fly
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="dashboard.html" class="hover:text-blue-200">Home</a>
+                <a href="guide.html" class="hover:text-blue-200 font-bold">Guide</a>
+                <a href="flight_status_working.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="interactive_map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="enhanced_offers.html" class="hover:text-blue-200">Offers</a>
+            </div>
+            <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                <i class="fas fa-sign-out-alt mr-1"></i> Logout
+            </button>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-8 text-center">Step-by-Step Airport Guide</h1>
+        
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+            <div class="grid grid-cols-2 md:grid-cols-5">
+                <button class="tab-btn py-3 px-4 border-b-2 border-blue-600 active" data-tab="checkin">Check-In</button>
+                <button class="tab-btn py-3 px-4 border-b-2 border-gray-200" data-tab="security">Security</button>
+                <button class="tab-btn py-3 px-4 border-b-2 border-gray-200" data-tab="boarding">Boarding</button>
+                <button class="tab-btn py-3 px-4 border-b-2 border-gray-200" data-tab="inflight">In-Flight</button>
+                <button class="tab-btn py-3 px-4 border-b-2 border-gray-200" data-tab="baggage">Baggage</button>
+            </div>
+            
+            <!-- Check-In Tab -->
+            <div id="checkin" class="tab-content p-6 active">
+                <h2 class="text-2xl font-bold mb-4">Check-In Process</h2>
+                <div class="space-y-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Arrive at the Airport</h3>
+                        <p>Arrive at least 2 hours before a domestic flight and 3 hours before an international flight.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Check-In Options</h3>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li>Approach your airline's check-in counter with your ID and ticket</li>
+                            <li>Use self-service kiosks if available</li>
+                            <li>Check in online before arriving if your airline offers this option</li>
+                        </ul>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-semibold mb-2">Baggage Drop</h3>
+                        <p>If you have checked baggage, drop it at the designated counter after check-in.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-semibold mb-2">Receive Boarding Pass</h3>
+                        <p>Keep your boarding pass and ID ready for security check.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Tab -->
+            <div id="security" class="tab-content p-6">
+                <h2 class="text-2xl font-bold mb-4">Security Check Process</h2>
+                <div class="space-y-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Prepare Documents</h3>
+                        <p>Have your boarding pass and ID ready for inspection.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Prepare Carry-On Items</h3>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li>Remove laptops and large electronics from bags</li>
+                            <li>Place liquids (max 100ml each) in a clear plastic bag</li>
+                            <li>Remove jackets, belts, and metal objects</li>
+                        </ul>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-semibold mb-2">Go Through Security</h3>
+                        <p>Follow instructions from security personnel through metal detectors or body scanners.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-semibold mb-2">Collect Belongings</h3>
+                        <p>Gather all your items from the screening belt.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Boarding Tab -->
+            <div id="boarding" class="tab-content p-6">
+                <h2 class="text-2xl font-bold mb-4">Boarding Process</h2>
+                <div class="space-y-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Proceed to Gate</h3>
+                        <p>Check departure screens for your gate number and proceed there.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Wait for Announcements</h3>
+                        <p>Listen for boarding calls - airlines usually board by groups or rows.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-semibold mb-2">Document Check</h3>
+                        <p>Present your boarding pass and ID to airline staff.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-semibold mb-2">Board the Aircraft</h3>
+                        <p>Find your seat and stow carry-on items in overhead bins or under the seat in front of you.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- In-Flight Tab -->
+            <div id="inflight" class="tab-content p-6">
+                <h2 class="text-2xl font-bold mb-4">In-Flight Basics</h2>
+                <div class="space-y-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Safety Briefing</h3>
+                        <p>Pay attention to the safety demonstration and instructions from the crew.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Seatbelt Rules</h3>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li>Keep seatbelt fastened whenever seated</li>
+                            <li>Follow crew instructions regarding seatbelt signs</li>
+                        </ul>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-semibold mb-2">In-Flight Services</h3>
+                        <p>Meal services, entertainment options, and restroom locations will be announced.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-semibold mb-2">Follow Crew Instructions</h3>
+                        <p>Comply with all crew requests and airline policies during the flight.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Baggage Tab -->
+            <div id="baggage" class="tab-content p-6">
+                <h2 class="text-2xl font-bold mb-4">Baggage Claim Process</h2>
+                <div class="space-y-6">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Follow Signs</h3>
+                        <p>After deplaning, follow signs to "Baggage Claim" or "Baggage Reclaim".</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Check Screens</h3>
+                        <p>Monitor display screens for your flight number and assigned carousel.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-semibold mb-2">Identify Your Luggage</h3>
+                        <p>Look for your bags on the conveyor belt - identical bags are common so check tags carefully.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-semibold mb-2">Proceed to Exit</h3>
+                        <p>After collecting all bags, proceed through customs (if international) and exit the airport.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Emergency Quick Access -->
+        <div class="bg-red-50 p-6 rounded-lg shadow-sm border-l-4 border-red-500">
+            <h2 class="text-xl font-bold mb-3">Need Help?</h2>
+            <p class="mb-4">If you encounter any issues or need assistance during any of these steps:</p>
+            <a href="emergency.html" class="bg-red-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-red-700 transition inline-block">
+                <i class="fas fa-phone-alt mr-2"></i> Emergency Help
+            </a>
+        </div>
+    </main>
+
+ 
+    <script>
+        // Authentication check and tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const isLoggedIn = localStorage.getItem('easy_fly_logged_in');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active classes
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('easy_fly_logged_in');
+                localStorage.removeItem('easy_fly_user');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

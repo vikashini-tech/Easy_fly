@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        #chat-box {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #fff;
+        }
+        .message {
+            margin-bottom: 0.75rem;
+            display: flex;
+        }
+        .user-message {
+            justify-content: flex-end;
+        }
+        .assistant-message {
+            justify-content: flex-start;
+        }
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 1.25rem;
+            line-height: 1.4;
+        }
+        .user-bubble {
+            background-color: #3B82F6;
+            color: white;
+            border-bottom-right-radius: 0.25rem;
+        }
+        .assistant-bubble {
+            background-color: #e2e8f0;
+            color: #333;
+            border-bottom-left-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="text-2xl font-bold flex items-center">
+                <i class="fas fa-plane-departure mr-2"></i>Easy Fly
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="dashboard.html" class="hover:text-blue-200">Home</a>
+                <a href="flight_status_working.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                <a href="interactive_map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200 font-bold">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="enhanced_offers.html" class="hover:text-blue-200">Offers</a>
+            </div>
+            <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                <i class="fas fa-sign-out-alt mr-1"></i> Logout
+            </button>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6 text-center">Easy Fly AI Assistant</h1>
+        
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-blue-600 text-white p-4 text-center">
+                <h2 class="text-xl font-bold">How can I help you today?</h2>
+            </div>
+            <div id="chat-box" class="p-4">
+                <!-- Chat messages will appear here -->
+                <div class="message assistant-message">
+                    <div class="message-bubble assistant-bubble">
+                        Hello! I'm your Easy Fly AI Assistant. I can help you with airport navigation, flight information, and general queries. What can I assist you with?
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 flex">
+                <input type="text" id="user-input" class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Type your question here...">
+                <button id="send-btn" class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 transition duration-300">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-gray-600">
+            <p>Examples: "Where is gate A5?", "What's the baggage allowance?", "Is flight BA249 on time?", "How early should I arrive for an international flight?","say step by step guidance for the check in","what are the offers avaliable</p>
+        </div>
+    </main>
+
+
+    <script src="js/config.js"></script>
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        let currentSessionId = null;
+
+        // Authentication check
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('easy_fly_logged_in');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('easy_fly_logged_in');
+                localStorage.removeItem('easy_fly_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Initialize chat session
+        async function initializeChatSession() {
+            try {
+                if (typeof EasyFly !== 'undefined') {
+                    const response = await EasyFly.API.post(EasyFly.API_ENDPOINTS.CHAT.SESSION);
+                    if (response.session_id) {
+                        currentSessionId = response.session_id;
+                        console.log('Chat session initialized:', currentSessionId);
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to initialize chat session:', error);
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender === 'user' ? 'user-message' : 'assistant-message');
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.classList.add('message-bubble', sender === 'user' ? 'user-bubble' : 'assistant-bubble');
+            bubbleDiv.textContent = text;
+            
+            messageDiv.appendChild(bubbleDiv);
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Scroll to bottom
+        }
+
+        // Get response from backend
+        async function getAssistantResponse(query) {
+            if (!currentSessionId) {
+                await initializeChatSession();
+            }
+            
+            try {
+                if (typeof EasyFly !== 'undefined') {
+                    const response = await EasyFly.API.post(EasyFly.API_ENDPOINTS.CHAT.MESSAGE, {
+                        session_id: currentSessionId,
+                        message: query
+                    });
+                    
+                    if (response.response) {
+                        return response.response;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to get AI response:', error);
+            }
+            
+            // Fallback responses if backend fails
+            const fallbackResponses = {
+                gate: "To find gates, please check the airport map. You can search for specific gates like A5 or B12.",
+                flight: "You can check flight status on the Flight Status page.",
+                emergency: "For emergencies, contact security at 044-2256-0551.",
+                hello: "Hello! I'm your AI assistant. How can I help you today?",
+                help: "I can help with airport navigation, flight info, and general airport services."
+                step:"check the guidance."
+            };
+            
+            const lowerQuery = query.toLowerCase();
+            for (const [key, value] of Object.entries(fallbackResponses)) {
+                if (lowerQuery.includes(key)) {
+                    return value;
+                }
+            }
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            return "I'm sorry, I couldn't process your request. Please try again or visit the information desk for assistance.";
+        }
+
+        async function sendMessage() {
+            const query = userInput.value.trim();
+            if (query === "") return;
+
+            addMessage(query, 'user');
+            userInput.value = '';
+
+            // Show typing indicator
+            const typingIndicator = document.createElement('div');
+            typingIndicator.className = 'message assistant-message';
+            typingIndicator.innerHTML = `
+                <div class="message-bubble assistant-bubble flex items-center space-x-2">
+                    <span class="text-gray-600">Typing</span>
+                    <div class="flex space-x-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+            `;
+            chatBox.appendChild(typingIndicator);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+            +++++6
+
+                // Get response from backend
+                const response = await getAssistantResponse(query);
+                
+                // Remove typing indicator
+                typingIndicator.remove();
+                
+                // Add actual response
+                addMessage(response, 'assistant');
+            } catch (error) {
+                // Remove typing indicator
+                typingIndicator.remove();
+                
+                // Show error message
+                addMessage("I'm sorry, I encountered an error processing your request. Please try again later.", 'assistant');
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Initialize chat when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeChatSession();
+        });
+    </script>
+    
+    <!-- Include Offers Widget -->
+    <script src="offers_widget.js"></script>
+</body>
+</html>

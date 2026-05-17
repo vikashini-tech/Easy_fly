@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Fly - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1436491868162-15c9da7e656d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .welcome-message {
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="protected_index.html" class="text-2xl font-bold flex items-center">
+                <i class="fas fa-plane-departure mr-2"></i>Easy Fly Dashboard
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="protected_index.html" class="hover:text-blue-200 font-bold">Home</a>
+                <a href="enhanced_flight_status.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                <a href="enhanced_map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="welcomeUser" class="text-blue-200">Welcome!</span>
+                <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </button>
+            </div>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Welcome Message -->
+    <div class="bg-green-100 border-l-4 border-green-500 p-4 welcome-message">
+        <div class="container mx-auto">
+            <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                <div>
+                    <p class="text-green-800 font-semibold">Login Successful!</p>
+                    <p class="text-green-700 text-sm">Welcome to Easy Fly Airport Management System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero text-white py-20 px-4">
+        <div class="container mx-auto text-center bg-black bg-opacity-50 p-8 rounded-lg">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to Easy Fly Dashboard!</h1>
+            <p class="text-xl mb-8">Your complete airport companion for Coimbatore International Airport.</p>
+            <div class="space-x-4">
+                <a href="enhanced_flight_status.html" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-600 transition">
+                    <i class="fas fa-plane-departure mr-2"></i> Check Flight Status
+                </a>
+                <a href="enhanced_map.html" class="bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600 transition">
+                    <i class="fas fa-map mr-2"></i> Airport Map
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->  
+    <section class="py-12 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Quick Actions</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <a href="enhanced_flight_status.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Flight Status</h3>
+                    <p class="text-gray-700">Track arrivals and departures in real-time</p>
+                </a>
+                <a href="enhanced_map.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Airport Map</h3>
+                    <p class="text-gray-700">Navigate Coimbatore Airport with directions</p>
+                </a>
+                <a href="emergency.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-red-600 text-5xl mb-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Emergency</h3>
+                    <p class="text-gray-700">Quick access to emergency services</p>
+                </a>
+                <a href="ai_assistant.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-purple-600 text-5xl mb-4">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AI Assistant</h3>
+                    <p class="text-gray-700">Get help from our intelligent chatbot</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Status -->
+    <section class="py-12 px-4 bg-gray-100">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Airport Status</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl text-green-500 mb-4">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Terminal Status</h3>
+                    <p class="text-green-600 font-bold">All Terminals Operational</p>
+                    <p class="text-sm text-gray-600 mt-2">T1: Domestic | T2: International</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl text-blue-500 mb-4">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Current Time</h3>
+                    <p class="text-blue-600 font-bold" id="currentTime">Loading...</p>
+                    <p class="text-sm text-gray-600 mt-2">Indian Standard Time</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl text-orange-500 mb-4">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Weather</h3>
+                    <p class="text-orange-600 font-bold">Clear Sky, 28°C</p>
+                    <p class="text-sm text-gray-600 mt-2">Perfect flying conditions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="container mx-auto text-center">
+            <h3 class="text-xl font-bold mb-4">Easy Fly Airport Management</h3>
+            <p class="mb-4">Your trusted companion for Coimbatore International Airport</p>
+            <div class="flex justify-center space-x-6">
+                <a href="enhanced_flight_status.html" class="hover:text-blue-300">Flight Status</a>
+                <a href="enhanced_map.html" class="hover:text-blue-300">Airport Map</a>
+                <a href="emergency.html" class="hover:text-blue-300">Emergency</a>
+                <a href="ai_assistant.html" class="hover:text-blue-300">AI Assistant</a>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6">
+                <p>&copy; 2024 Easy Fly. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script>
+        // Authentication check - redirect to login if not authenticated
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof EasyFly === 'undefined') {
+                // If config not loaded, redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            if (!EasyFly.AUTH.isLoggedIn()) {
+                // If not logged in, redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // If logged in, show user info
+            const user = EasyFly.AUTH.getUser();
+            if (user) {
+                document.getElementById('welcomeUser').textContent = `Welcome, ${user.full_name || user.username}!`;
+            }
+            
+            // Update current time
+            updateTime();
+            setInterval(updateTime, 1000);
+        });
+        
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            
+            const timeElement = document.getElementById('currentTime');
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                EasyFly.AUTH.removeToken();
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Fly - Airport Navigation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            min-height: 70vh;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1e3a8a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .protected-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="text-center text-white">
+            <i class="fas fa-plane text-6xl mb-4 animate-bounce"></i>
+            <h2 class="text-2xl font-semibold mb-2">Easy Fly</h2>
+            <p class="text-blue-200">Verifying authentication...</p>
+            <div class="mt-4">
+                <i class="fas fa-spinner fa-spin text-2xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Protected) -->
+    <div id="mainContent" class="protected-content">
+        <!-- Navigation -->
+        <nav class="bg-blue-600 text-white p-4 shadow-lg">
+            <div class="container mx-auto flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-plane-departure mr-2"></i>
+                    Easy Fly
+                </a>
+                <div class="hidden md:flex space-x-6">
+                    <a href="protected_index.html" class="hover:text-blue-200 font-bold">Home</a>
+                    <a href="flight_info.html" class="hover:text-blue-200">Flight Status</a>
+                    <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                    <a href="map.html" class="hover:text-blue-200">Airport Map</a>
+                    <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                    <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userWelcome" class="hidden md:block text-blue-200 text-sm"></span>
+                    <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm transition duration-300">
+                        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                    </button>
+                </div>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden mt-4 hidden">
+                <div class="space-y-2">
+                    <a href="protected_index.html" class="block py-2 px-4 hover:bg-blue-700 rounded">Home</a>
+                    <a href="flight_info.html" class="block py-2 px-4 hover:bg-blue-700 rounded">Flight Status</a>
+                    <a href="guide.html" class="block py-2 px-4 hover:bg-blue-700 rounded">Guide</a>
+                    <a href="map.html" class="block py-2 px-4 hover:bg-blue-700 rounded">Airport Map</a>
+                    <a href="ai_assistant.html" class="block py-2 px-4 hover:bg-blue-700 rounded">AI Assistant</a>
+                    <a href="emergency.html" class="block py-2 px-4 hover:bg-blue-700 rounded">Emergency</a>
+                    <button onclick="logout()" class="block w-full text-left py-2 px-4 hover:bg-blue-700 rounded">
+                        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section text-white">
+            <div class="container mx-auto px-4 py-20 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Welcome to Easy Fly
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Your smart airport navigation companion
+                </p>
+                <p class="text-lg mb-8 opacity-75">
+                    Navigate airports with confidence using our intelligent guidance system
+                </p>
+                <div class="space-x-4">
+                    <a href="flight_info.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-300">
+                        Check Flight Status
+                    </a>
+                    <a href="map.html" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300">
+                        Explore Airport Map
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-16 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">
+                    Everything You Need for Air Travel
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Flight Status -->
+                    <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                        <div class="text-blue-600 text-5xl mb-4">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Flight Status</h3>
+                        <p class="text-gray-600 mb-4">Real-time flight information, delays, and gate changes</p>
+                        <a href="flight_info.html" class="text-blue-600 hover:text-blue-800 font-semibold">
+                            Check Now →
+                        </a>
+                    </div>
+
+                    <!-- Airport Map -->
+                    <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                        <div class="text-green-600 text-5xl mb-4">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Interactive Map</h3>
+                        <p class="text-gray-600 mb-4">Navigate terminals, find gates, shops, and facilities</p>
+                        <a href="map.html" class="text-green-600 hover:text-green-800 font-semibold">
+                            Explore →
+                        </a>
+                    </div>
+
+                    <!-- AI Assistant -->
+                    <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                        <div class="text-purple-600 text-5xl mb-4">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">AI Assistant</h3>
+                        <p class="text-gray-600 mb-4">Get instant answers to your travel questions</p>
+                        <a href="ai_assistant.html" class="text-purple-600 hover:text-purple-800 font-semibold">
+                            Chat Now →
+                        </a>
+                    </div>
+
+                    <!-- Emergency -->
+                    <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                        <div class="text-red-600 text-5xl mb-4">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Emergency</h3>
+                        <p class="text-gray-600 mb-4">Quick access to emergency contacts and assistance</p>
+                        <a href="emergency.html" class="text-red-600 hover:text-red-800 font-semibold">
+                            Access →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="bg-blue-50 py-16 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">
+                    Quick Actions
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                            <i class="fas fa-search text-blue-600 mr-2"></i>
+                            Flight Lookup
+                        </h3>
+                        <p class="text-gray-600 mb-4">Enter your flight number to get real-time status updates</p>
+                        <div class="flex">
+                            <input type="text" id="quickFlightSearch" placeholder="Enter flight number" 
+                                   class="flex-1 px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button onclick="quickFlightSearch()" 
+                                    class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 transition duration-300">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                            <i class="fas fa-clock text-green-600 mr-2"></i>
+                            Current Time
+                        </h3>
+                        <p class="text-gray-600 mb-4">Airport local time and important announcements</p>
+                        <div class="text-2xl font-bold text-green-600" id="currentTime">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                            <i class="fas fa-phone text-red-600 mr-2"></i>
+                            Need Help?
+                        </h3>
+                        <p class="text-gray-600 mb-4">Contact information and emergency services</p>
+                        <a href="emergency.html" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition duration-300 inline-block">
+                            Emergency Contacts
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8 px-4">
+            <div class="container mx-auto">
+                <div class="flex flex-col md:flex-row justify-between">
+                    <div class="mb-6 md:mb-0">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-plane-departure mr-2"></i>
+                            Easy Fly
+                        </h3>
+                        <p class="text-gray-300">Making airport navigation simple and stress-free</p>
+                        <p class="text-sm text-gray-400 mt-2">Logged in as: <span id="footerUsername"></span></p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="font-bold mb-4">Navigation</h4>
+                            <ul class="space-y-2">
+                                <li><a href="protected_index.html" class="hover:text-blue-300 transition duration-300">Home</a></li>
+                                <li><a href="flight_info.html" class="hover:text-blue-300 transition duration-300">Flight Status</a></li>
+                                <li><a href="guide.html" class="hover:text-blue-300 transition duration-300">Guide</a></li>
+                                <li><a href="map.html" class="hover:text-blue-300 transition duration-300">Airport Map</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Services</h4>
+                            <ul class="space-y-2">
+                                <li><a href="ai_assistant.html" class="hover:text-blue-300 transition duration-300">AI Assistant</a></li>
+                                <li><a href="emergency.html" class="hover:text-blue-300 transition duration-300">Emergency</a></li>
+                                <li><a href="#" class="hover:text-blue-300 transition duration-300">Support</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Account</h4>
+                            <ul class="space-y-2">
+                                <li><a href="#" class="hover:text-blue-300 transition duration-300">Profile</a></li>
+                                <li><a href="#" class="hover:text-blue-300 transition duration-300">Settings</a></li>
+                                <li><button onclick="logout()" class="hover:text-blue-300 transition duration-300 text-left">Logout</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                    <p class="text-gray-400">&copy; 2023 Easy Fly. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Authentication configuration
+        const API_BASE_URL = 'http://localhost:5000';
+        
+        const AUTH = {
+            getToken: () => localStorage.getItem('easy_fly_token'),
+            removeToken: () => {
+                localStorage.removeItem('easy_fly_token');
+                localStorage.removeItem('easy_fly_user');
+            },
+            isLoggedIn: () => !!localStorage.getItem('easy_fly_token'),
+            getUser: () => {
+                const userStr = localStorage.getItem('easy_fly_user');
+                return userStr ? JSON.parse(userStr) : null;
+            }
+        };
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+        });
+
+        function checkAuthentication() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (!AUTH.isLoggedIn()) {
+                // User not logged in - redirect to login
+                setTimeout(() => {
+                    window.location.href = 'secure_login.html';
+                }, 1000);
+                return;
+            }
+            
+            // User is authenticated - show content
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                initializeApp();
+            }, 1500);
+        }
+
+        function initializeApp() {
+            const user = AUTH.getUser();
+            
+            if (user) {
+                // Display user information
+                const welcomeElement = document.getElementById('userWelcome');
+                const footerUsername = document.getElementById('footerUsername');
+                
+                if (welcomeElement) {
+                    welcomeElement.textContent = `Welcome, ${user.full_name || user.username}!`;
+                    welcomeElement.classList.remove('hidden');
+                }
+                
+                if (footerUsername) {
+                    footerUsername.textContent = user.username;
+                }
+            }
+            
+            // Initialize current time
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            
+            // Add page load animation
+            animateFeatureCards();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                AUTH.removeToken();
+                
+                // Show logout message
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.innerHTML = `
+                    <div class="text-center text-white">
+                        <i class="fas fa-sign-out-alt text-6xl mb-4"></i>
+                        <h2 class="text-2xl font-semibold mb-2">Logging out...</h2>
+                        <p class="text-blue-200">Thank you for using Easy Fly!</p>
+                    </div>
+                `;
+                loadingScreen.style.display = 'flex';
+                document.getElementById('mainContent').style.display = 'none';
+                
+                // Redirect to login after delay
+                setTimeout(() => {
+                    window.location.href = 'secure_login.html';
+                }, 2000);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function quickFlightSearch() {
+            const flightNumber = document.getElementById('quickFlightSearch').value.trim();
+            if (flightNumber) {
+                window.location.href = `flight_info.html?flight=${encodeURIComponent(flightNumber)}`;
+            } else {
+                alert('Please enter a flight number');
+            }
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            
+            const currentTimeElement = document.getElementById('currentTime');
+            if (currentTimeElement) {
+                currentTimeElement.textContent = timeString;
+            }
+        }
+
+        function animateFeatureCards() {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    requestAnimationFrame(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    });
+                }, index * 100);
+            });
+        }
+
+        // Prevent back button to login after successful login
+        window.addEventListener('popstate', function(event) {
+            if (!AUTH.isLoggedIn()) {
+                window.location.href = 'secure_login.html';
+            }
+        });
+
+        // Auto-logout on token expiration (optional)
+        setInterval(() => {
+            if (!AUTH.isLoggedIn()) {
+                logout();
+            }
+        }, 60000); // Check every minute
+    </script>
+</body>
+</html>

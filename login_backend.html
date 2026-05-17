@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-card {
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .social-btn {
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">Easy Fly</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200">Home</a>
+                <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                <a href="map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="login.html" class="hover:text-blue-200 font-bold">Login</a>
+            </div>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="py-12 px-4">
+        <div class="container mx-auto">
+            <div class="login-card bg-white rounded-lg overflow-hidden">
+                <div class="bg-blue-600 text-white p-6 text-center">
+                    <h1 class="text-2xl font-bold">Welcome Back</h1>
+                    <p class="opacity-90">Sign in to your Easy Fly account</p>
+                </div>
+                <div class="p-6">
+                    <form id="loginForm">
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email or Username</label>
+                            <input type="text" id="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="flex justify-end mt-1">
+                                <a href="#" class="text-sm text-blue-600 hover:underline">Forgot password?</a>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300 mb-4">
+                            Login
+                        </button>
+                        
+                        <div class="text-center text-sm text-gray-500 mb-4">
+                            or login with
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <a href="#" class="social-btn bg-blue-800 text-white py-2 px-4 rounded-md flex items-center justify-center">
+                                <i class="fab fa-facebook-f mr-2"></i> Facebook
+                            </a>
+                            <a href="#" class="social-btn bg-red-600 text-white py-2 px-4 rounded-md flex items-center justify-center">
+                                <i class="fab fa-google mr-2"></i> Google
+                            </a>
+                        </div>
+                        
+                        <div class="text-center text-sm">
+                            Don't have an account? <a href="#" id="registerLink" class="text-blue-600 hover:underline">Sign up</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full">
+                <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+                    <h2 class="text-xl font-bold">Create Account</h2>
+                    <button id="closeModal" class="float-right text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <form id="registerForm">
+                        <div class="mb-4">
+                            <label for="regUsername" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                            <input type="text" id="regUsername" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="regEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="regEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="regFullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="regFullName" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="regPhone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="tel" id="regPhone" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="regPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="regPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300">
+                            Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4">Easy Fly</h3>
+                    <p>Making airport navigation simple and stress-free</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-4">Navigation</h4>
+                        <ul class="space-y-2">
+                            <li><a href="index.html" class="hover:text-blue-300">Home</a></li>
+                            <li><a href="guide.html" class="hover:text-blue-300">Guide</a></li>
+                            <li><a href="map.html" class="hover:text-blue-300">Airport Map</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-4">Resources</h4>
+                        <ul class="space-y-2">
+                            <li><a href="emergency.html" class="hover:text-blue-300">Emergency</a></li>
+                            <li><a href="login.html" class="hover:text-blue-300">Login</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 Easy Fly. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Include backend configuration and API helpers -->
+    <script src="js/config.js"></script>
+    
+    <script>
+        // Configuration (inline for this demo, but normally in config.js)
+        const API_BASE_URL = 'http://localhost:5000';
+        const API_ENDPOINTS = {
+            AUTH: {
+                LOGIN: `${API_BASE_URL}/api/auth/login`,
+                REGISTER: `${API_BASE_URL}/api/auth/register`,
+            }
+        };
+        
+        const AUTH = {
+            saveToken: (token) => localStorage.setItem('easy_fly_token', token),
+            getToken: () => localStorage.getItem('easy_fly_token'),
+            removeToken: () => localStorage.removeItem('easy_fly_token'),
+            isLoggedIn: () => !!localStorage.getItem('easy_fly_token'),
+            getAuthHeader: () => {
+                const token = localStorage.getItem('easy_fly_token');
+                return token ? { 'Authorization': `Bearer ${token}` } : {};
+            }
+        };
+        
+        const API = {
+            headers: { 'Content-Type': 'application/json' },
+            
+            post: async (url, data = {}) => {
+                const headers = { ...API.headers, ...AUTH.getAuthHeader() };
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers,
+                        body: JSON.stringify(data),
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || `API Error: ${response.status}`);
+                    }
+                    
+                    return await response.json();
+                } catch (error) {
+                    console.error('API Request Error:', error);
+                    throw error;
+                }
+            }
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (AUTH.isLoggedIn()) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            initializeLoginForm();
+            initializeRegistrationForm();
+        });
+
+        function initializeLoginForm() {
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', handleLogin);
+            
+            // Social login handlers
+            const socialButtons = document.querySelectorAll('.social-btn');
+            socialButtons.forEach(button => {
+                button.addEventListener('click', handleSocialLogin);
+            });
+        }
+
+        function initializeRegistrationForm() {
+            const registerLink = document.getElementById('registerLink');
+            const registerModal = document.getElementById('registerModal');
+            const closeModal = document.getElementById('closeModal');
+            const registerForm = document.getElementById('registerForm');
+            
+            registerLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                registerModal.classList.remove('hidden');
+            });
+            
+            closeModal.addEventListener('click', () => {
+                registerModal.classList.add('hidden');
+            });
+            
+            registerModal.addEventListener('click', (e) => {
+                if (e.target === registerModal) {
+                    registerModal.classList.add('hidden');
+                }
+            });
+            
+            registerForm.addEventListener('submit', handleRegistration);
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const loginButton = document.querySelector('button[type="submit"]');
+            
+            const username_or_email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (!username_or_email || !password) {
+                showMessage('Please enter both email/username and password', 'error');
+                return;
+            }
+            
+            const originalText = loginButton.textContent;
+            loginButton.textContent = 'Signing in...';
+            loginButton.disabled = true;
+            
+            try {
+                const response = await API.post(API_ENDPOINTS.AUTH.LOGIN, {
+                    username_or_email,
+                    password
+                });
+                
+                if (response.token) {
+                    AUTH.saveToken(response.token);
+                    localStorage.setItem('easy_fly_user', JSON.stringify(response.user));
+                    
+                    showMessage('Login successful! Redirecting...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showMessage('Login failed. Please try again.', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage(error.message || 'Login failed. Please check your credentials.', 'error');
+            } finally {
+                loginButton.textContent = originalText;
+                loginButton.disabled = false;
+            }
+        }
+
+        async function handleRegistration(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const userData = {
+                username: document.getElementById('regUsername').value.trim(),
+                email: document.getElementById('regEmail').value.trim(),
+                password: document.getElementById('regPassword').value.trim(),
+                full_name: document.getElementById('regFullName').value.trim(),
+                phone: document.getElementById('regPhone').value.trim()
+            };
+            
+            if (!userData.username || !userData.email || !userData.password) {
+                showMessage('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Creating Account...';
+            submitButton.disabled = true;
+            
+            try {
+                const response = await API.post(API_ENDPOINTS.AUTH.REGISTER, userData);
+                
+                showMessage('Account created successfully! Please log in.', 'success');
+                document.getElementById('registerModal').classList.add('hidden');
+                
+                // Pre-fill login form
+                document.getElementById('email').value = userData.email;
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                showMessage(error.message || 'Registration failed. Please try again.', 'error');
+            } finally {
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }
+        }
+
+        function handleSocialLogin(event) {
+            event.preventDefault();
+            const provider = event.currentTarget.textContent.includes('Facebook') ? 'Facebook' : 'Google';
+            showMessage(`${provider} login will be available soon!`, 'info');
+        }
+
+        function showMessage(message, type = 'info') {
+            const existingMessages = document.querySelectorAll('.auth-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `auth-message p-3 mb-4 rounded-md text-sm`;
+            
+            switch (type) {
+                case 'success':
+                    messageDiv.className += ' bg-green-100 text-green-800 border border-green-300';
+                    break;
+                case 'error':
+                    messageDiv.className += ' bg-red-100 text-red-800 border border-red-300';
+                    break;
+                case 'info':
+                default:
+                    messageDiv.className += ' bg-blue-100 text-blue-800 border border-blue-300';
+                    break;
+            }
+            
+            messageDiv.textContent = message;
+            
+            const form = document.querySelector('#loginForm');
+            form.parentNode.insertBefore(messageDiv, form);
+            
+            if (type === 'info') {
+                setTimeout(() => messageDiv.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>

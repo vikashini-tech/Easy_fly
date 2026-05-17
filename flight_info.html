@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Status | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">Easy Fly</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200">Home</a>
+                <a href="flight_info.html" class="hover:text-blue-200 font-bold">Flight Status</a>
+                <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                <a href="map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="login.html" class="hover:text-blue-200"></a>
+            </div>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6 text-center">Real-time Flight Status</h1>
+        
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-4">Find Your Flight</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="flight-number" class="block text-sm font-medium text-gray-700 mb-1">Flight Number (e.g., AI123)</label>
+                    <input type="text" id="flight-number" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter flight number">
+                </div>
+                <div>
+                    <label for="departure-date" class="block text-sm font-medium text-gray-700 mb-1">Departure Date</label>
+                    <input type="date" id="departure-date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <button id="search-flight-btn" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300">
+                <i class="fas fa-search mr-2"></i> Search Flight
+            </button>
+        </div>
+
+        <div id="flight-results" class="bg-white rounded-lg shadow-md p-6 hidden">
+            <h2 class="text-2xl font-bold mb-4">Flight Details</h2>
+            <div id="flight-details-content">
+                <!-- Flight details will be dynamically loaded here -->
+                <div class="border-b pb-4 mb-4">
+                    <p class="text-lg font-semibold">Flight: <span id="display-flight-number"></span></p>
+                    <p class="text-gray-600">Route: <span id="display-route"></span></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="font-medium">Departure:</p>
+                        <p><i class="far fa-clock mr-2"></i> Scheduled: <span id="display-scheduled-departure"></span></p>
+                        <p><i class="fas fa-clock mr-2"></i> Estimated: <span id="display-estimated-departure"></span></p>
+                        <p><i class="fas fa-building mr-2"></i> Terminal: <span id="display-departure-terminal"></span></p>
+                        <p><i class="fas fa-door-open mr-2"></i> Gate: <span id="display-departure-gate"></span></p>
+                    </div>
+                    <div>
+                        <p class="font-medium">Arrival:</p>
+                        <p><i class="far fa-clock mr-2"></i> Scheduled: <span id="display-scheduled-arrival"></span></p>
+                        <p><i class="fas fa-clock mr-2"></i> Estimated: <span id="display-estimated-arrival"></span></p>
+                        <p><i class="fas fa-building mr-2"></i> Terminal: <span id="display-arrival-terminal"></span></p>
+                        <p><i class="fas fa-suitcase-rolling mr-2"></i> Baggage Claim: <span id="display-baggage-claim"></span></p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <p class="text-xl font-bold text-center">Status: <span id="display-status" class="text-green-600">On Time</span></p>
+                </div>
+            </div>
+            <div id="no-flight-found" class="text-center text-red-500 font-semibold hidden">
+                No flight found with the provided details. Please check the flight number and date.
+            </div>
+        </div>
+
+        <!-- Quick access to AI Assistant for flight-related questions -->
+        <div class="bg-blue-50 p-6 rounded-lg shadow-sm border-l-4 border-blue-500 mt-8">
+            <h2 class="text-xl font-bold mb-3">Flight questions?</h2>
+            <p class="mb-4">If you have specific questions about your flight or need assistance, our AI Assistant is here to help.</p>
+            <a href="ai_assistant.html" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition inline-block">
+                <i class="fas fa-robot mr-2"></i> Ask AI Assistant
+            </a>
+        </div>
+    </main>
+
+   
+    <script>
+        document.getElementById('search-flight-btn').addEventListener('click', function() {
+            const flightNumber = document.getElementById('flight-number').value.trim().toUpperCase();
+            const departureDate = document.getElementById('departure-date').value;
+            const flightResultsDiv = document.getElementById('flight-results');
+            const noFlightFoundDiv = document.getElementById('no-flight-found');
+            const flightDetailsContent = document.getElementById('flight-details-content');
+
+            // Simple mock data for demonstration
+            const mockFlights = {
+                "AI123-2023-10-26": {
+                    flightNumber: "AI123",
+                    route: "Coimbatore (CJB) to Delhi (DEL)",
+                    scheduledDeparture: "10:00 AM",
+                    estimatedDeparture: "10:00 AM",
+                    departureTerminal: "1",
+                    departureGate: "A12",
+                    scheduledArrival: "12:30 PM",
+                    estimatedArrival: "12:30 PM",
+                    arrivalTerminal: "3",
+                    baggageClaim: "Carousel 5",
+                    status: "On Time"
+                },
+                "6E456-2023-10-26": {
+                    flightNumber: "6E456",
+                    route: "Coimbatore (CJB) to Mumbai (BOM)",
+                    scheduledDeparture: "01:15 PM",
+                    estimatedDeparture: "01:45 PM",
+                    departureTerminal: "1",
+                    departureGate: "B07",
+                    scheduledArrival: "03:00 PM",
+                    estimatedArrival: "03:30 PM",
+                    arrivalTerminal: "2",
+                    baggageClaim: "Carousel 2",
+                    status: "Delayed"
+                }
+            };
+
+            const searchKey = `${flightNumber}-${departureDate}`;
+            const flight = mockFlights[searchKey];
+
+            if (flight) {
+                document.getElementById('display-flight-number').textContent = flight.flightNumber;
+                document.getElementById('display-route').textContent = flight.route;
+                document.getElementById('display-scheduled-departure').textContent = flight.scheduledDeparture;
+                document.getElementById('display-estimated-departure').textContent = flight.estimatedDeparture;
+                document.getElementById('display-departure-terminal').textContent = flight.departureTerminal;
+                document.getElementById('display-departure-gate').textContent = flight.departureGate;
+                document.getElementById('display-scheduled-arrival').textContent = flight.scheduledArrival;
+                document.getElementById('display-estimated-arrival').textContent = flight.estimatedArrival;
+                document.getElementById('display-arrival-terminal').textContent = flight.arrivalTerminal;
+                document.getElementById('display-baggage-claim').textContent = flight.baggageClaim;
+                
+                const statusElement = document.getElementById('display-status');
+                statusElement.textContent = flight.status;
+                statusElement.classList.remove('text-green-600', 'text-red-600', 'text-orange-600');
+                if (flight.status === "On Time") {
+                    statusElement.classList.add('text-green-600');
+                } else if (flight.status === "Delayed") {
+                    statusElement.classList.add('text-red-600');
+                } else {
+                    statusElement.classList.add('text-orange-600'); // For other statuses like "Boarding", "Departed"
+                }
+
+                flightResultsDiv.classList.remove('hidden');
+                flightDetailsContent.classList.remove('hidden');
+                noFlightFoundDiv.classList.add('hidden');
+            } else {
+                flightResultsDiv.classList.remove('hidden');
+                flightDetailsContent.classList.add('hidden');
+                noFlightFoundDiv.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

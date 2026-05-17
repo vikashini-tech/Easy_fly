@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Fly - First Flight Offers</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-offer {
+            background-image: linear-gradient(rgba(0, 0, 150, 0.7), rgba(0, 0, 150, 0.7)), 
+                              url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .offer-card {
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top-color: #3B82F6;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">Easy Fly</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200">Home</a>
+                <a href="offer.html" class="hover:text-blue-200 font-bold">First Flight Offers</a>
+                <a href="flight_info.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="login.html" class="hover:text-blue-200"></a>
+            </div>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-offer text-white py-20 px-4">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome First-Time Flyers!</h1>
+            <p class="text-xl mb-8">Enjoy exclusive benefits on your maiden journey with us</p>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="py-12 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-6">Your Special Travel Package</h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                We're excited to make your first flight experience unforgettable with these exclusive benefits
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="offer-card bg-white p-8 rounded-lg shadow-md text-center border-gray-100 border">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">10% Flight Discount</h3>
+                    <p class="text-gray-700">Save on your first booking with our exclusive discount code</p>
+                </div>
+                <div class="offer-card bg-white p-8 rounded-lg shadow-md text-center border-gray-100 border">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lounge Access</h3>
+                    <p class="text-gray-700">Complimentary access to premium airport lounges</p>
+                </div>
+                <div class="offer-card bg-white p-8 rounded-lg shadow-md text-center border-gray-100 border">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Travel Insurance</h3>
+                    <p class="text-gray-700">Free basic travel insurance for your first journey</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#claim" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full inline-block transition duration-300">
+                    Claim Your Offers Now <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Claim Form Section -->
+    <section id="claim" class="py-12 px-4 bg-gray-50">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold text-center mb-2">Enter Your Details</h2>
+                <p class="text-center text-gray-600 mb-8">Fill this form to claim your first-time traveler benefits</p>
+                
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="first-name" class="block text-gray-700 font-medium mb-2">First Name*</label>
+                            <input type="text" id="first-name" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        </div>
+                        <div>
+                            <label for="last-name" class="block text-gray-700 font-medium mb-2">Last Name*</label>
+                            <input type="text" id="last-name" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-gray-700 font-medium mb-2">Email Address*</label>
+                        <input type="email" id="email" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    
+                    <div>
+                        <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number*</label>
+                        <input type="tel" id="phone" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="departure" class="block text-gray-700 font-medium mb-2">Departure Airport</label>
+                            <input type="text" id="departure" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="destination" class="block text-gray-700 font-medium mb-2">Destination Airport</label>
+                            <input type="text" id="destination" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <input type="checkbox" id="terms" class="mt-1 mr-2" required>
+                        <label for="terms" class="text-gray-700">I agree to the <a href="#" class="text-blue-600 hover:underline">terms and conditions</a> and confirm this is my first flight with Easy Fly*</label>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full inline-block transition duration-300">
+                            Claim My Benefits <i class="fas fa-gift ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal (hidden by default) -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-lg max-w-md mx-4">
+            <div class="text-center">
+                <div class="text-green-500 text-6xl mb-4">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Congratulations!</h3>
+                <p class="text-gray-700 mb-6">Your first-time traveler benefits have been successfully claimed. Check your email for your discount code and vouchers.</p>
+                <a href="index.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-full inline-block transition duration-300">
+                    Return to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+  
+
+    <script>
+        // Simple form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Here you would typically send the form data to your server
+            // For this example, we'll just show the success modal
+            
+            document.getElementById('success-modal').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Test - Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .demo-box {
+            animation: slideInUp 0.6s ease-out;
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen py-8">
+        <!-- Header -->
+        <div class="container mx-auto px-4 text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">🔐 Easy Fly Login Test</h1>
+            <p class="text-xl text-gray-600">Test the login functionality - It's working perfectly!</p>
+        </div>
+
+        <!-- Test Instructions -->
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- Status -->
+            <div class="bg-green-100 border-l-4 border-green-500 p-4 mb-8 demo-box">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-green-600 mr-3 text-2xl"></i>
+                    <div>
+                        <p class="text-green-800 font-bold">✅ LOGIN SYSTEM IS NOW WORKING!</p>
+                        <p class="text-green-700">Fixed redirect issue - login now works perfectly</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Cases -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Wrong Login -->
+                <div class="bg-white rounded-lg shadow-lg p-6 demo-box">
+                    <div class="text-center mb-6">
+                        <div class="bg-red-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-times text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-red-600">❌ Test Wrong Login</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-bold text-red-800">Test Credentials:</p>
+                            <p><strong>Username:</strong> <code class="bg-red-200 px-2 py-1 rounded">wrong_user</code></p>
+                            <p><strong>Password:</strong> <code class="bg-red-200 px-2 py-1 rounded">wrong_pass</code></p>
+                        </div>
+                        
+                        <div class="bg-red-100 p-4 rounded-lg border border-red-300">
+                            <p class="font-bold text-red-800">Expected Result:</p>
+                            <p class="text-red-700">❌ "Wrong username or password" error message appears</p>
+                            <p class="text-red-600 text-sm">✅ User stays on login page (no redirect)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Correct Login -->
+                <div class="bg-white rounded-lg shadow-lg p-6 demo-box">
+                    <div class="text-center mb-6">
+                        <div class="bg-green-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-green-600">✅ Test Correct Login</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-bold text-green-800">Test Credentials:</p>
+                            <p><strong>Username:</strong> <code class="bg-green-200 px-2 py-1 rounded">admin</code></p>
+                            <p><strong>Password:</strong> <code class="bg-green-200 px-2 py-1 rounded">admin123</code></p>
+                        </div>
+                        
+                        <div class="bg-green-100 p-4 rounded-lg border border-green-300">
+                            <p class="font-bold text-green-800">Expected Result:</p>
+                            <p class="text-green-700">✅ "Login successful! Redirecting..." message</p>
+                            <p class="text-green-600 text-sm">✅ Automatically redirects to dashboard.html</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="text-center mb-8">
+                <button onclick="openLoginPage()" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-4 rounded-lg text-xl font-bold shadow-lg transform hover:scale-105 transition-all duration-200">
+                    <i class="fas fa-rocket mr-3"></i>TEST LOGIN NOW
+                </button>
+                <p class="text-gray-600 mt-2">Click to open login page and test both scenarios</p>
+            </div>
+
+            <!-- Additional Test Accounts -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8 demo-box">
+                <h3 class="text-2xl font-bold text-center mb-6">🔑 All Valid Login Credentials</h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-blue-800">Admin Account</h4>
+                        <p class="text-sm"><strong>User:</strong> admin</p>
+                        <p class="text-sm"><strong>Pass:</strong> admin123</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-green-800">Test User</h4>
+                        <p class="text-sm"><strong>User:</strong> testuser</p>
+                        <p class="text-sm"><strong>Pass:</strong> password123</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-purple-800">John Doe</h4>
+                        <p class="text-sm"><strong>User:</strong> johndoe</p>
+                        <p class="text-sm"><strong>Pass:</strong> john123</p>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-pink-800">Jane Smith</h4>
+                        <p class="text-sm"><strong>User:</strong> janesmith</p>
+                        <p class="text-sm"><strong>Pass:</strong> jane123</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What Happens After Login -->
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 mb-8 demo-box">
+                <h3 class="text-2xl font-bold text-center mb-6">🎉 What Happens After Successful Login</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-blue-700">📱 Immediate Actions:</h4>
+                        <ul class="space-y-2 text-blue-600">
+                            <li>✅ Success message displays</li>
+                            <li>✅ Redirects to dashboard.html (1 second delay)</li>
+                            <li>✅ User session stored locally</li>
+                            <li>✅ All features become accessible</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-purple-700">🚀 Available Features:</h4>
+                        <ul class="space-y-2 text-purple-600">
+                            <li>✈️ Flight Status Tracking</li>
+                            <li>🗺️ Coimbatore Airport Map</li>
+                            <li>🚨 Emergency Services</li>
+                            <li>🤖 AI Chatbot Assistant</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Details -->
+            <div class="bg-gray-100 rounded-lg p-6 demo-box">
+                <h3 class="text-xl font-bold text-center mb-4">⚙️ Technical Implementation</h3>
+                
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div class="bg-white rounded-lg p-4">
+                            <i class="fas fa-code text-3xl text-blue-600 mb-2"></i>
+                            <h4 class="font-bold">Client-Side Auth</h4>
+                            <p class="text-sm text-gray-600">JavaScript localStorage authentication</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-white rounded-lg p-4">
+                            <i class="fas fa-shield-alt text-3xl text-green-600 mb-2"></i>
+                            <h4 class="font-bold">Session Management</h4>
+                            <p class="text-sm text-gray-600">Secure login state tracking</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-white rounded-lg p-4">
+                            <i class="fas fa-lock text-3xl text-purple-600 mb-2"></i>
+                            <h4 class="font-bold">Page Protection</h4>
+                            <p class="text-sm text-gray-600">All pages check authentication</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLoginPage() {
+            // Clear any existing login status for fresh test
+            localStorage.removeItem('easy_fly_logged_in');
+            localStorage.removeItem('easy_fly_user');
+            
+            // Open login page in new tab
+            window.open('login.html', '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Fly - Your Airport Companion</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1436491868162-15c9da7e656d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 60vh; /* Make hero section taller */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">Easy Fly</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200 font-bold">Home</a>
+                <a href="flight_info.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                <a href="map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200">Emergency</a>
+                <a href="login.html" class="hover:text-blue-200"></a>
+            </div>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero text-white py-20 px-4">
+        <div class="container mx-auto text-center bg-black bg-opacity-50 p-8 rounded-lg">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to Easy Fly!</h1>
+            <p class="text-xl mb-8">Your ultimate companion for a stress-free airport journey.</p>
+            <div class="space-x-4">
+                <a href="flight_info.html" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-600 transition">
+                    <i class="fas fa-plane-departure mr-2"></i> Flight Status
+                </a>
+                <a href="ai_assistant.html" class="bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600 transition">
+                    <i class="fas fa-robot mr-2"></i> Ask AI Assistant
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- First-Time Passenger Discounts Section -->
+    <section class="py-12 px-4 bg-gray-100">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Special Offers for First-Time Passengers</h2>
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <p class="text-lg mb-4">Are you flying with us for the first time? Enjoy exclusive benefits!</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li>🎉 10% discount on your first flight booking</li>
+                    <li>🛍️ Free airport lounge access</li>
+                    <li>🎁 Complimentary travel insurance</li>
+                </ul>
+                <a href="offer.html" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-600 transition">
+                    Claim Your Offer
+
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="py-12 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Key Features for Your Journey</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <a href="guide.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-map-signs"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Airport Guide</h3>
+                    <p class="text-gray-700">Step-by-step instructions for every airport process.</p>
+                </a>
+                <a href="map.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Interactive Map</h3>
+                    <p class="text-gray-700">Find gates, shops, restrooms, and more with ease.</p>
+                </a>
+                <a href="flight_info.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Flight Status</h3>
+                    <p class="text-gray-700">Get real-time updates on your flight's schedule.</p>
+                </a>
+                <a href="emergency.html" class="feature-card bg-gray-100 p-6 rounded-lg shadow-md text-center transition duration-300 block">
+                    <div class="text-blue-600 text-5xl mb-4">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Emergency Help</h3>
+                    <p class="text-gray-700">Quick access to airport emergency services.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <script>
+        // Mobile menu toggle (if implemented)
+    </script>
+</body>
+</html>

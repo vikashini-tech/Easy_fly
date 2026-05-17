@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency | Easy Fly</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .emergency-card {
+            transition: all 0.3s ease;
+        }
+        .emergency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .sos-btn {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="dashboard.html" class="text-2xl font-bold flex items-center">
+                <i class="fas fa-plane-departure mr-2"></i>Easy Fly
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="dashboard.html" class="hover:text-blue-200">Home</a>
+                <a href="flight_status_working.html" class="hover:text-blue-200">Flight Status</a>
+                <a href="guide.html" class="hover:text-blue-200">Guide</a>
+                <a href="interactive_map.html" class="hover:text-blue-200">Airport Map</a>
+                <a href="ai_assistant.html" class="hover:text-blue-200">AI Assistant</a>
+                <a href="emergency.html" class="hover:text-blue-200 font-bold">Emergency</a>
+                <a href="enhanced_offers.html" class="hover:text-blue-200">Offers</a>
+            </div>
+            <button onclick="logout()" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                <i class="fas fa-sign-out-alt mr-1"></i> Logout
+            </button>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6 text-center">Emergency Assistance</h1>
+        
+        <!-- Emergency SOS Button -->
+        <div class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden mb-10 emergency-card">
+            <div class="bg-red-600 py-4 px-6 text-white text-center">
+                <h2 class="text-xl font-bold">Emergency SOS</h2>
+            </div>
+            <div class="p-6 text-center">
+                <button onclick="initiateEmergencyCall('Security')" class="sos-btn bg-red-600 text-white rounded-full w-24 h-24 mx-auto flex items-center justify-center mb-4 hover:bg-red-700 transition">
+                    <i class="fas fa-phone-alt text-3xl"></i>
+                </button>
+                <p class="mb-4">Press the button to connect with airport security immediately</p>
+                <p class="text-red-600 font-bold">Emergency: 044-2256 0551</p>
+            </div>
+        </div>
+        
+        <!-- Emergency Contacts -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" id="emergencyContacts">
+            <div class="bg-white rounded-lg shadow-md p-6 emergency-card">
+                <div class="text-blue-600 text-4xl mb-4">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Medical Emergency</h3>
+                <p class="mb-3">Contact airport medical services for immediate assistance</p>
+                <p class="text-lg font-semibold mb-3">Medical: 044-2256 0552</p>
+                <button onclick="initiateEmergencyCall('Medical')" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg w-full">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6 emergency-card">
+                <div class="text-blue-600 text-4xl mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Security</h3>
+                <p class="mb-3">Report suspicious activity or security concerns</p>
+                <p class="text-lg font-semibold mb-3">Security: 044-2256 0553</p>
+                <button onclick="initiateEmergencyCall('Security')" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg w-full">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6 emergency-card">
+                <div class="text-blue-600 text-4xl mb-4">
+                    <i class="fas fa-suitcase"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Lost & Found</h3>
+                <p class="mb-3">Report lost items or baggage issues</p>
+                <p class="text-lg font-semibold mb-3">Lost & Found: 044-2256 0554</p>
+                <button onclick="initiateEmergencyCall('Lost_Found')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg w-full">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Assistant Guidance -->
+        <div class="bg-blue-50 p-6 rounded-lg shadow-sm border-l-4 border-blue-500 mt-8">
+            <h2 class="text-xl font-bold mb-3">Need more specific guidance?</h2>
+            <p class="mb-4">Our AI Assistant can help answer your questions and provide directions.</p>
+            <a href="ai_assistant.html" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition inline-block">
+                <i class="fas fa-robot mr-2"></i> Chat with AI Assistant
+            </a>
+        </div>
+
+        <!-- Emergency Procedures -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+            <div class="bg-blue-600 text-white p-4">
+                <h2 class="text-xl font-bold">Emergency Procedures</h2>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Medical Emergency</h3>
+                    <ol class="list-decimal pl-6 space-y-2">
+                        <li>Stay calm and assess the situation</li>
+                        <li>Call medical emergency number or press SOS button</li>
+                        <li>Provide clear location information</li>
+                        <li>Follow instructions from medical personnel</li>
+                    </ol>
+                </div>
+                
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Security Threat</h3>
+                    <ol class="list-decimal pl-6 space-y-2">
+                        <li>Do not approach suspicious items or persons</li>
+                        <li>Notify security immediately using SOS button</li>
+                        <li>Follow all instructions from airport staff</li>
+                        <li>Move to a safe location if directed</li>
+                    </ol>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">Flight Disruptions</h3>
+                    <ol class="list-decimal pl-6 space-y-2">
+                        <li>Check flight information displays</li>
+                        <li>Contact your airline representative</li>
+                        <li>Visit the airline service desk if needed</li>
+                        <li>Follow announcements from airport staff</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript for emergency functionality -->
+    <script src="js/config.js"></script>
+    <script>
+        // Authentication check
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('easy_fly_logged_in');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+            loadEmergencyContacts();
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('easy_fly_logged_in');
+                localStorage.removeItem('easy_fly_user');
+                window.location.href = 'login.html';
+            }
+        }
+        // Load emergency contacts from backend
+        async function loadEmergencyContacts() {
+            try {
+                if (typeof EasyFly === 'undefined') {
+                    console.log('EasyFly not loaded, using default contacts');
+                    return;
+                }
+                
+                const response = await EasyFly.API.get(EasyFly.API_ENDPOINTS.EMERGENCY.CONTACTS);
+                if (response.contacts) {
+                    updateContactDisplay(response.contacts);
+                }
+            } catch (error) {
+                console.error('Failed to load emergency contacts:', error);
+            }
+        }
+        
+        function updateContactDisplay(contacts) {
+            // Update contact information with backend data if needed
+            console.log('Emergency contacts loaded:', contacts);
+        }
+        
+        // Initiate emergency call
+        async function initiateEmergencyCall(contactType) {
+            try {
+                // Show confirmation dialog
+                const confirmed = confirm(`Are you sure you want to call ${contactType} emergency services?`);
+                if (!confirmed) return;
+                
+                if (typeof EasyFly === 'undefined') {
+                    // Fallback to direct phone numbers
+                    const phoneNumbers = {
+                        'Medical': '044-2256-0552',
+                        'Security': '044-2256-0551',
+                        'Lost_Found': '044-2256-0554'
+                    };
+                    
+                    const phoneNumber = phoneNumbers[contactType];
+                    if (phoneNumber) {
+                        // Show phone number and instruction to call
+                        alert(`Please call ${contactType} at ${phoneNumber}`);
+                        
+                        // Try to initiate call on mobile devices
+                        if (/Mobi|Android/i.test(navigator.userAgent)) {
+                            window.open(`tel:${phoneNumber.replace(/-/g, '')}`);
+                        }
+                    }
+                    return;
+                }
+                
+                // Call backend API
+                const response = await EasyFly.API.post(`${EasyFly.API_ENDPOINTS.EMERGENCY.CALL}/${contactType}`);
+                
+                if (response.phone_number) {
+                    const phoneNumber = response.phone_number;
+                    const department = response.department;
+                    
+                    // Show success message
+                    EasyFly.showNotification(
+                        `Emergency call initiated to ${department} (${phoneNumber})`,
+                        'success'
+                    );
+                    
+                    // Try to initiate call on mobile devices
+                    if (/Mobi|Android/i.test(navigator.userAgent)) {
+                        setTimeout(() => {
+                            window.open(`tel:${phoneNumber.replace(/[^0-9+]/g, '')}`);
+                        }, 1000);
+                    } else {
+                        // On desktop, show instruction
+                        setTimeout(() => {
+                            alert(`Please call ${department} at ${phoneNumber}`);
+                        }, 2000);
+                    }
+                    
+                    // Log the incident (if user is logged in)
+                    if (EasyFly.AUTH.isLoggedIn()) {
+                        try {
+                            await EasyFly.API.post(EasyFly.API_ENDPOINTS.EMERGENCY.REPORT, {
+                                incident_type: contactType === 'Lost_Found' ? 'Lost_Item' : contactType,
+                                description: `Emergency call initiated to ${department}`,
+                                location: 'Unknown',
+                                priority: 'High'
+                            });
+                        } catch (err) {
+                            console.error('Failed to log incident:', err);
+                        }
+                    }
+                } else {
+                    EasyFly.showNotification('Failed to initiate emergency call', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Emergency call error:', error);
+                EasyFly.showNotification(
+                    'Failed to connect to emergency services. Please call directly.',
+                    'error'
+                );
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEmergencyContacts();
+        });
+    </script>
+    
+    <!-- Include Offers Widget -->
+    <script src="offers_widget.js"></script>
+</body>
+</html>

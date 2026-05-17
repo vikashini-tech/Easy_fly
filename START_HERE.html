@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Fly - Airport Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .launcher-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .features {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .launch-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            border: none;
+        }
+
+        .launch-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #ff5252, #ff9500);
+        }
+
+        .launch-button.secondary {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+        }
+
+        .launch-button.secondary:hover {
+            background: linear-gradient(45deg, #3d8bfe, #00d4fe);
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher-container">
+        <div class="logo">✈️</div>
+        <h1>Easy Fly</h1>
+        <p class="subtitle">Airport Management System</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🗺️</div>
+                <div>
+                    <strong>Interactive Airport Map</strong><br>
+                    Smart navigation with turn-by-turn directions
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏷️</div>
+                <div>
+                    <strong>Floating Offers Widget</strong><br>
+                    Real-time deals visible on all pages
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✈️</div>
+                <div>
+                    <strong>Flight Status & More</strong><br>
+                    AI Assistant, Emergency contacts, Clean UI
+                </div>
+            </div>
+        </div>
+
+        <button class="launch-button pulse" onclick="startApplication()">
+            <i class="fas fa-rocket"></i>
+            START EASY FLY
+        </button>
+
+        <button class="launch-button secondary" onclick="openInVSCode()">
+            <i class="fas fa-code"></i>
+            EDIT CODE
+        </button>
+
+        <div class="info">
+            <strong>How to Use:</strong><br>
+            • Single Click "START EASY FLY" - Opens in Chrome<br>
+            • Click "EDIT CODE" - Opens project in VS Code<br>
+            • Right-click this file to see more options<br><br>
+            
+            <strong>Login Credentials:</strong><br>
+            admin/admin123 • testuser/password123 • johndoe/john123
+        </div>
+    </div>
+
+    <script>
+        function startApplication() {
+            // Try to open in Chrome, fallback to default browser
+            window.location.href = 'login.html';
+        }
+
+        function openInVSCode() {
+            // This will trigger the default action for .ps1 files
+            // User can right-click and choose "Open with VS Code"
+            alert('Right-click on "EasyFly.ps1" and select "Open with..." then choose VS Code.\n\nAlternatively, open the project folder directly in VS Code.');
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                setTimeout(() => {
+                    feature.style.animation = 'slideInLeft 0.6s ease-out';
+                }, index * 200);
+            });
+        });
+
+        // Add CSS animation for slide in effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInLeft {
+                from {
+                    opacity: 0;
+                    transform: translateX(-30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
